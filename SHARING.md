@@ -1,87 +1,87 @@
-# How to Share the GraviDex Skills Suite
+# Share GraviDex
 
-This guide explains how to share the GraviDex modular skills with friends, teammates, and the developer community.
-
----
-
-## Method 1: Send the Ready-Made ZIP (Fastest)
-
-If your friends just want a file to download via **Discord, WhatsApp, Telegram, Slack, or Google Drive**:
-
-1. A clean, self-contained ZIP archive is generated in your `dist/` folder:
-   - **File:** `dist/gravidex.zip`
-2. Send this file to your friend.
-3. **Instructions for your friend:**
-   - Unzip the file anywhere.
-   - Open terminal in the unzipped folder and run:
-     ```bash
-     # Linux / macOS:
-     ./install.sh
-
-     # Windows (Command Prompt / PowerShell):
-     python install.py
-     ```
-   - The interactive prompt lets them choose:
-     - `1) Antigravity Global` (`~/.gemini/config/skills`) — skills become available in all their projects.
-     - `2) Current Project Workspace` (`./.agents/skills`) — skills are scoped to that project.
-     - `3) OpenCode Global` (`~/.config/opencode/skills`) — for friends using OpenCode.
-     - `4) Claude Code Global` (`~/.claude/skills`) — for friends using Claude Code CLI.
-
-> **Tip:** You can re-generate fresh ZIP archives anytime by running:
-> ```bash
-> python3 -B package.py
-> ```
+Use any of the four methods below to share GraviDex with teammates or other developers.
 
 ---
 
-## Method 2: Share via GitHub
+## Method 1: Send the ZIP Archive
 
-The official repository is hosted at [https://github.com/hamzzaqureshi/gravidex](https://github.com/hamzzaqureshi/gravidex).
+Run the packager to build fresh release archives in `dist/`:
 
-### How Friends Install from Your GitHub Repo:
+```bash
+python3 -B package.py
+```
+
+Send `dist/gravidex.zip` to the recipient. Give them these steps:
+
+1. Unzip `gravidex.zip` into a folder.
+2. Open a terminal inside that folder.
+3. Run the installer for their OS:
+
+   ```bash
+   # Linux or macOS
+   ./install.sh
+
+   # Windows, Linux, or macOS
+   python3 install.py
+   ```
+
+4. Choose a target harness (`Antigravity`, `Claude Code`, or `OpenCode`) and a bundle.
+
+---
+
+## Method 2: Clone from GitHub
+
+The public repository is at [https://github.com/hamzzaqureshi/gravidex](https://github.com/hamzzaqureshi/gravidex).
+
 ```bash
 git clone https://github.com/hamzzaqureshi/gravidex.git
 cd gravidex
 ./install.sh
 ```
 
-### How Friends Add Skills to Their Existing Projects (Git Submodule):
+Install one domain bundle instead of all 32 capabilities:
+
 ```bash
-# In their project directory:
+./install.sh --bundle engineering --global
+./install.sh --bundle safety-qa --global
+./install.sh --bundle ml-research --global
+./install.sh --bundle automation --global
+./install.sh --bundle web-research --global
+./install.sh --bundle design --global
+./install.sh --bundle docs-meta --global
+```
+
+Add GraviDex to an existing project as a Git submodule:
+
+```bash
 git submodule add https://github.com/hamzzaqureshi/gravidex.git .agents/skills
 ```
 
 ---
 
-## Method 3: Safe Web Installer (Zero-Clone)
+## Method 3: Download and Inspect the Installer
 
-Friends can download and run the verified installer directly:
+Do not pipe remote scripts straight into a shell. Download `install.sh` first, inspect it, and then run it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hamzzaqureshi/gravidex/main/install.sh -o /tmp/gravidex-install.sh && bash /tmp/gravidex-install.sh
+curl -fsSL https://raw.githubusercontent.com/hamzzaqureshi/gravidex/main/install.sh -o ./gravidex-install.sh
+less ./gravidex-install.sh
+bash ./gravidex-install.sh --global
+rm -f ./gravidex-install.sh
 ```
 
-To install directly to their global configuration without prompts:
-```bash
-curl -fsSL https://raw.githubusercontent.com/hamzzaqureshi/gravidex/main/install.sh -o /tmp/gravidex-install.sh && bash /tmp/gravidex-install.sh --global
-```
-
-Or install specific capabilities:
-```bash
-curl -fsSL https://raw.githubusercontent.com/hamzzaqureshi/gravidex/main/install.sh -o /tmp/gravidex-install.sh && bash /tmp/gravidex-install.sh --skills autonomous-agent-engineering,design-systems,boardui --global
-```
+Pass `--bundle <name>` or `--skills <list>` to install a subset.
 
 ---
 
-## Method 4: As an Antigravity Plugin
+## Method 4: Antigravity Plugin Drop-In
 
-Antigravity natively supports modular **Plugins** (`plugins/<plugin-name>/plugin.json`).
+`python3 -B package.py` creates `dist/gravidex-pack/` with a `plugin.json` manifest.
 
-When you run `python3 -B package.py`, it automatically generates:
-`dist/gravidex-pack/`
+Copy `dist/gravidex-pack/` to one of these directories:
 
-Friends can drop this folder directly into their Antigravity plugins directory:
 - **Global:** `~/.gemini/config/plugins/gravidex-pack/`
 - **Project:** `<project-root>/.agents/plugins/gravidex-pack/`
 
-Antigravity auto-discovers and loads all skills immediately with zero configuration required.
+Restart Antigravity IDE to load all 32 capabilities.

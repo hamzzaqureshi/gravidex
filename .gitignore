@@ -24,6 +24,7 @@ desktop.ini
 *.diff
 
 # Agent runtime state (workspaces & scratch)
+.tmp/
 .court/
 .impeccable/
 .rigor/

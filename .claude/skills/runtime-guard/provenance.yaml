@@ -1,0 +1,17 @@
+capability:
+  id: runtime-guard
+  name: runtime-guard
+  version: 1.0.0
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: garrytan/gstack
+    repository: https://github.com/garrytan/gstack.git
+    upstream_commit: 521e722436164211ede8e4e0e10539e390960cc8
+    license: MIT
+    contribution:
+      - Destructive-command PreToolUse guard (careful/bin/check-careful.sh, hook-extract.sh, mask-commit-message.awk)
+      - Fail-closed directory edit boundary lock (freeze/bin/check-freeze.sh, freeze-state.sh)
+      - Pure-bash state root, noclobber lock, and project slug helpers (bin/gstack-state-root.sh, gstack-lock.sh, gstack-slug)
+      - Careful/freeze/unfreeze/guard documentation references
+    integration_type: adapted

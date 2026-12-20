@@ -205,14 +205,14 @@ Design implication: get the silhouette and the colour decision right first; ever
 
 | Tension | Guidance |
 |---|---|
-| Simple  interesting | Reduce until the idea is clear, then make sure one detail is ownable. |
-| Relevant  literal | Evoke the attitude; don't depict the product. |
-| Distinct  appropriate | Break category conventions where they blur together, keep the cues that signal the right world. |
-| Clever  clear | A small puzzle helps; a riddle hurts. One-sentence test. |
-| Symmetry  energy | Perfect symmetry is stable but can bore; a subtle asymmetry keeps the eye moving. |
-| Consistency  flexibility | A fixed core (shape, colour, type) with rules for variation keeps systems fresh without losing recognition. |
-| Client taste  strategy | Return to the brief and the agreed criteria, not to personal preference — yours or theirs. |
-| Perfection  progress | Keep refining details, but know that no logo pleases everyone; even a mark loved by 99 % will have critics. |
+| Simple ↔ interesting | Reduce until the idea is clear, then make sure one detail is ownable. |
+| Relevant ↔ literal | Evoke the attitude; don't depict the product. |
+| Distinct ↔ appropriate | Break category conventions where they blur together, keep the cues that signal the right world. |
+| Clever ↔ clear | A small puzzle helps; a riddle hurts. One-sentence test. |
+| Symmetry ↔ energy | Perfect symmetry is stable but can bore; a subtle asymmetry keeps the eye moving. |
+| Consistency ↔ flexibility | A fixed core (shape, colour, type) with rules for variation keeps systems fresh without losing recognition. |
+| Client taste ↔ strategy | Return to the brief and the agreed criteria, not to personal preference — yours or theirs. |
+| Perfection ↔ progress | Keep refining details, but know that no logo pleases everyone; even a mark loved by 99 % will have critics. |
 
 ---
 

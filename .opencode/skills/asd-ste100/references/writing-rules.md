@@ -101,3 +101,4 @@ ASD-STE100 (Simplified Technical English) is an international standard maintaine
   - Approved STE: *Analyze the log files.*
 - **STE 9.2 — Pronoun clarity**: Ensure all pronouns (*it*, *this*, *they*) have unmistakable referents within the same sentence or immediate context.
 - **STE 9.3 — Standard terminology**: Never invent ad-hoc abbreviations or non-standard acronyms without first defining them.
+

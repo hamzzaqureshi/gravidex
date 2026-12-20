@@ -1,0 +1,13 @@
+capability:
+  id: logo-design
+  name: logo-design
+  version: 1.4.5
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: kaankiziltug/logo-design-skill
+    repository: https://github.com/kaankiziltug/logo-design-skill.git
+    upstream_commit: bbf31e521d765eb6d53242549bbee7c2e5bbd6bc
+    contribution: [Geometric and typographic SVG identity design, 1400+ classified reference library, multi-scale concept sheets, SVG quality audit, preview and export tools]
+    integration_type: retained
+

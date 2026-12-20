@@ -1,83 +1,95 @@
 # Contributing to GraviDex
 
-Thank you for your interest in contributing to **GraviDex**! This project provides a production-grade, model-agnostic library of AI coding skills designed for Google Antigravity IDE, OpenCode, Claude Code, and other LLM agent harnesses.
+Thank you for your help with GraviDex. This project ships a modular capability library for Google Antigravity IDE, OpenCode, and Claude Code.
 
 ---
 
-## Guiding Principles
+## Core Rules
 
-1. **Model-Agnostic & Zero External Dependencies**:
-   - Helper scripts and engines MUST use the Python standard library only.
-   - Avoid external `pip` or `npm` runtime dependencies to ensure instant installation across any environment.
-2. **Progressive Disclosure**:
-   - Keep `SKILL.md` entrypoints concise and dense with YAML frontmatter.
-   - Place specialized references, token dictionaries, and deep technical specs in `references/` so the agent reads them strictly on-demand.
-3. **Empirical Verification (100% Pass Rate)**:
-   - Every skill must have an automated test suite discoverable via standard `unittest`.
-   - Run `python3 -B test_all.py` and `python3 -B -m unittest discover -s TESTS/validation` before submitting any changes.
-4. **Strict Emoji Ban**:
-   - Do not output emoji characters in code, documentation, test suites, terminal logs, or git commits.
+1. **Zero runtime dependencies.** Use only the Python standard library and POSIX shell in core scripts.
+2. **Progressive disclosure.** Keep `SKILL.md` short and clear. Put long guides in `references/`.
+3. **Put scripts in `scripts/`.** Do not name a folder `bin/` inside a capability. `package.py` excludes `bin/`.
+4. **No emojis.** Do not put emojis in code, tests, docs, or commit messages.
+5. **No broken links.** Check all local relative markdown links before you commit.
+6. **No pipe-to-shell commands.** Do not write `curl ... | bash` or `wget ... | sh` in code or docs.
+7. **Full test pass.** Run all checks and make sure exit code is 0 before you open a pull request.
 
 ---
 
-## Candidate Ingestion & Lifecycle Workflow
+## Directory Layout for a New Capability
 
-Every new skill follows the GraviDex governance lifecycle:
-
-1. **Evaluation**:
-   - Run `python3 -B scripts/audit.py` to evaluate the skill against the 100-point rubric.
-   - The skill must achieve an overall score >= 80/100 with zero critical security findings.
-2. **Staging**:
-   - Add new skill into `SKILLS/candidates/<skill-name>`.
-   - Record upstream provenance and SHA in `registry.yaml`.
-3. **Seven-Day Observation**:
-   - Candidate remains in `SKILLS/candidates/` for 7 days to evaluate real-world usage, stability, and prompt adherence.
-4. **Validation & Promotion**:
-   - Run `python3 -B scripts/validate.py` to assert YAML schema and link integrity.
-   - Run `python3 -B scripts/audit.py` to confirm security status.
-   - Promote to `SKILLS/approved/<skill-name>` upon passing observation and owner approval.
-
----
-
-## Directory Structure for New Skills
-
-Every skill must conform to the following directory layout:
+Put consolidated multi-source packs under `CAPABILITIES/curated/`. Put focused single-purpose tools under `CAPABILITIES/retained-specialists/`.
 
 ```text
-<skill-name>/
-├── SKILL.md             # [Required] Concise agent entrypoint with YAML frontmatter
-├── README.md            # [Required] Quickstart, commands, and usage documentation
-├── LICENSE              # [Required] Open-source license (MIT / Apache-2.0)
-├── references/          # [Required/Optional] In-depth guides and progressive disclosure
-├── scripts/             # [Required/Optional] Zero-dependency Python CLI or engine
-├── resources/           # [Optional] Offline data, templates, or schemas
-└── tests/               # [Required] Automated unit tests
+CAPABILITIES/<tier>/<skill-name>/
+├── SKILL.md             # Required: short entrypoint with YAML frontmatter
+├── provenance.yaml      # Required: upstream repo, 40-char commit SHA, and license
+├── references/          # Optional: detailed guides loaded on demand
+├── scripts/             # Optional: zero-dependency Python or POSIX shell tools
+└── tests/               # Required: unittest suite named test_<skill_name>.py
 ```
 
 ---
 
-## Step-by-Step: Adding a New Skill
+## Add a Capability
 
-1. **Create the Skill Directory in Candidates**:
+1. Create the directory structure:
+
    ```bash
-   mkdir -p SKILLS/candidates/<skill-name>/{scripts,references,tests}
+   mkdir -p CAPABILITIES/retained-specialists/<skill-name>/{references,scripts,tests}
    ```
 
-2. **Author `SKILL.md`**:
-   Ensure it includes valid YAML frontmatter:
+2. Write `SKILL.md` with single-line quoted `description` frontmatter:
+
    ```markdown
    ---
    name: <skill-name>
-   description: "Concise summary of what the skill does and when the agent should invoke it."
+   description: "Short description of the tool and when to activate it."
+   license: MIT
    ---
    ```
 
-3. **Author Automated Tests**:
-   Create `tests/test_<skill_name>.py` using standard Python `unittest`.
+3. Write `provenance.yaml` with the exact upstream commit SHA and license.
 
-4. **Run Validation and Tests**:
+4. Add unit tests in `tests/test_<skill_name>.py` using Python `unittest`. Guard optional external binaries with `unittest.skipUnless(shutil.which(...))` so CI passes cleanly.
+
+5. Register the capability in these files:
+   - `CAPABILITIES/capability-registry.yaml` (assign one of the 7 domains)
+   - `TESTS/capability-tests/test_capabilities.py`
+   - `test_all.py`
+   - `install.py` and `install.sh`
+   - `package.py`
+   - `README.md`
+
+6. Check your documentation prose with the STE linter:
+
    ```bash
-   python3 -B scripts/validate.py
-   python3 -B scripts/audit.py
-   python3 -B -m unittest discover -s TESTS/validation
+   python3 -B CAPABILITIES/retained-specialists/asd-ste100/scripts/ste_lint.py README.md
    ```
+
+---
+
+## Synchronize and Check
+
+Run these commands after every edit:
+
+```bash
+python3 -B scripts/sync-skills.py --capabilities
+python3 -B scripts/validate.py --capabilities
+python3 -B package.py
+python3 -B test_all.py
+```
+
+Check for zero errors, zero ID collisions, and 100% test pass rate before you commit.
+
+---
+
+## Commit Format
+
+Use conventional commits without emojis:
+
+```text
+<type>: <short imperative summary>
+```
+
+Allowed types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `perf`, `ci`.

@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
   type: curated-capability
   domains: [testing, tdd, e2e, verification, rigor, delivery-gate]
-  sources_count: 6
+  sources_count: 7
 ---
 
 # Quality Engineering
@@ -38,7 +38,8 @@ Consolidated capability for empirical test-driven development, automated end-to-
 
 3. **Empirical Grounding & Completion Gates:**
    - Zero hallucinated completion: never declare work done without executing real tests on disk and verifying exit code 0.
-   - Consult [references/empirical-verification-rigor.md](references/empirical-verification-rigor.md) and [references/pre-completion-verification.md](references/pre-completion-verification.md).
+   - Audit every test, CI, and lint-config hunk for gate integrity (no silenced tests, no proof-class inflation) and attach a commit-bound PR verification receipt.
+   - Consult [references/empirical-verification-rigor.md](references/empirical-verification-rigor.md), [references/pre-completion-verification.md](references/pre-completion-verification.md), and [references/gate-integrity-and-pr-receipts.md](references/gate-integrity-and-pr-receipts.md).
 
 ## Modular Reference Directory
 
@@ -50,3 +51,4 @@ Consolidated capability for empirical test-driven development, automated end-to-
 | [empirical-verification-rigor.md](references/empirical-verification-rigor.md) | Documentation grounding, verifiable task ledgers, exit code proof | `hamzzaqureshi/gravidex` (`rigor`) |
 | [pre-completion-verification.md](references/pre-completion-verification.md) | Comprehensive pre-completion checklist, sanity gates | `affaan-m/ECC` (`verification-loop`) |
 | [delivery-gate-enforcement.md](references/delivery-gate-enforcement.md) | Mechanical stop hook preventing premature completion | `affaan-m/ECC` (`delivery-gate`) |
+| [gate-integrity-and-pr-receipts.md](references/gate-integrity-and-pr-receipts.md) | Anti-reward-hacking gate catalog (RH-1..RH-4) and commit-bound PR receipts | `garrytan/gstack` (`review/gate-integrity.md`, `ship`) |

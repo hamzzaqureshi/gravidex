@@ -1,0 +1,13 @@
+capability:
+  id: egm
+  name: egm
+  version: 0.1.1
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: google/elephant-goldfish-model
+    repository: https://github.com/google/elephant-goldfish-model.git
+    upstream_commit: e9e1f06aa4e26e95cd4ed37210a0632202c429e9
+    contribution: [Spec-Driven Development (SDD), Elephant long-context drafting, Goldfish zero-context review swarm, codebase architecture bootstrapping, architectural drift reporting]
+    integration_type: retained
+

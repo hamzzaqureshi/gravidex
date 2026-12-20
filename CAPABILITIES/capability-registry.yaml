@@ -1,103 +1,153 @@
-version: "1.0.0"
-last_updated: "2026-11-07T01:00:00Z"
-total_capabilities: 21
+version: "2.0.0"
+last_updated: "2026-12-20T00:00:00Z"
+total_capabilities: 32
 curated_packs_count: 8
-retained_specialists_count: 13
+retained_specialists_count: 24
+domains:
+  - id: engineering
+    name: "Core Engineering & Architecture"
+    bundle: engineering
+  - id: safety-qa
+    name: "Quality, Verification & Runtime Safety"
+    bundle: safety-qa
+  - id: ml-research
+    name: "ML & Autonomous Research"
+    bundle: ml-research
+  - id: automation
+    name: "Computer Use & Browser Automation"
+    bundle: automation
+  - id: web-research
+    name: "Web Research & Extraction"
+    bundle: web-research
+  - id: design
+    name: "Design & Creative Systems"
+    bundle: design
+  - id: docs-meta
+    name: "Documentation, Language & Meta-Skills"
+    bundle: docs-meta
 capabilities:
   - id: autonomous-agent-engineering
     name: "autonomous-agent-engineering"
     type: curated-pack
-    description: "Core discipline, orchestration, and decision-making for autonomous AI coding agents. Enforces minimal diffs (Ponytail Engine), silent self-interrogation across 14 engineering domains (Socratic), multi..."
+    domain: engineering
+    category: "Core Engineering & Orchestration"
+    description: "Core discipline, orchestration, and decision-making for autonomous AI coding agents. Enforces minimal diffs (Ponytail Engine), silent self-interrogation across 14 engineering domains (Socratic), multi-agent deliberation (Court & Arena), multi-model resilience (Model Router), durable memory vault, and context budget management."
     canonical_path: CAPABILITIES/curated/autonomous-agent-engineering
     sources_count: 11
     status: candidate
   - id: backend-engineering
     name: "backend-engineering"
     type: curated-pack
-    description: "Architect and build production backend services, APIs, and agent connectors. Covers REST API design, Express/Next.js API routes, robust error handling across TypeScript/Python/Go, and Model Context Pr..."
+    domain: engineering
+    category: "Architecture & Infrastructure"
+    description: "Architect and build production backend services, APIs, and agent connectors. Covers REST API design, Express/Next.js API routes, robust error handling across TypeScript/Python/Go, and Model Context Protocol (MCP) server architecture."
     canonical_path: CAPABILITIES/curated/backend-engineering
     sources_count: 4
     status: candidate
   - id: design-systems
     name: "design-systems"
     type: curated-pack
-    description: "Construct and maintain coherent design token systems, aesthetic theme registries, historical Japanese palettes, brand identity marks, and editorial diagrams. Combines 67 design system themes, Sanzo Wa..."
+    domain: design
+    category: "Design Systems & Visual Identity"
+    description: "Construct and maintain coherent design token systems, aesthetic theme registries, historical Japanese palettes, brand identity marks, and editorial diagrams. Combines 67 design system themes, Sanzo Wada palettes, SVG identity, and 45 editorial diagram types."
     canonical_path: CAPABILITIES/curated/design-systems
     sources_count: 4
     status: candidate
   - id: frontend-engineering
     name: "frontend-engineering"
     type: curated-pack
-    description: "Build and maintain production-grade web applications. Covers React/Next.js component architecture, state management, render performance optimization, Three.js WebGL rendering, and Playwright UI browse..."
+    domain: engineering
+    category: "Web & Application Engineering"
+    description: "Build and maintain production-grade web applications. Covers React/Next.js component architecture, state management, render performance optimization, Three.js WebGL rendering, and Playwright UI browser verification."
     canonical_path: CAPABILITIES/curated/frontend-engineering
     sources_count: 3
     status: candidate
   - id: interface-design
     name: "interface-design"
     type: curated-pack
-    description: "Design and critique production user interfaces across web, mobile, and desktop. Combines UI/UX guidelines across 22 frameworks, Apple Human Interface Guidelines (HIG), 9-pass anti-slop redline craft t..."
+    domain: design
+    category: "UI/UX & Product Design"
+    description: "Design and critique production user interfaces across web, mobile, and desktop. Combines UI/UX guidelines across 22 frameworks, Apple Human Interface Guidelines (HIG), 9-pass anti-slop redline craft, Swiss typography, and motion calibration."
     canonical_path: CAPABILITIES/curated/interface-design
     sources_count: 5
     status: candidate
   - id: quality-engineering
     name: "quality-engineering"
     type: curated-pack
-    description: "Empirical quality assurance, automated testing, and verification discipline for AI coding agents. Enforces test-driven development (TDD) with 80%+ coverage, Playwright E2E automation, formal evaluatio..."
+    domain: safety-qa
+    category: "Testing & Empirical Verification"
+    description: "Empirical quality assurance, automated testing, and verification discipline for AI coding agents. Enforces TDD (80%+ coverage), Playwright E2E automation, eval harnesses, pre-completion gates, gate integrity checks (RH-1..RH-4), and commit-bound PR verification receipts."
     canonical_path: CAPABILITIES/curated/quality-engineering
-    sources_count: 6
+    sources_count: 7
     status: candidate
   - id: security-audit
     name: "security-audit"
     type: curated-pack
-    description: "Perform comprehensive security reviews and vulnerability assessments across codebases, APIs, and microservices. Covers OWASP Top 10 detection, input sanitization, authentication/authorization validati..."
+    domain: safety-qa
+    category: "Security & Vulnerability Analysis"
+    description: "Perform comprehensive security reviews and vulnerability assessments across codebases, APIs, and microservices. Covers OWASP Top 10 detection, input sanitization, authentication/authorization validation, credential leakage prevention, and secure code-authoring workflows."
     canonical_path: CAPABILITIES/curated/security-audit
     sources_count: 2
     status: candidate
   - id: technical-documentation
     name: "technical-documentation"
     type: curated-pack
-    description: "Author and maintain professional technical documentation, repository READMEs, Architectural Decision Records (ADRs), codebase onboarding guides, and Git collaboration workflows. Enforces README-driven..."
+    domain: docs-meta
+    category: "Documentation & Specifications"
+    description: "Author and maintain professional technical documentation, repository READMEs, Architectural Decision Records (ADRs), codebase onboarding guides, and Git collaboration workflows. Enforces README-driven development (50-point scorecard) and humanized anti-AI prose polishing."
     canonical_path: CAPABILITIES/curated/technical-documentation
     sources_count: 6
     status: candidate
   - id: agentshield
     name: "agentshield"
     type: retained-specialist
-    description: ">..."
+    domain: safety-qa
+    category: "Agent Harness Security"
+    description: "Security auditor for AI agent configurations. Scans Claude Code, OpenCode, Codex, and Antigravity setups for hardcoded secrets, overly permissive allow rules (Bash(*)), hook injection, MCP server vulnerabilities, and prompt injection vectors."
     canonical_path: CAPABILITIES/retained-specialists/agentshield
     sources_count: 1
     status: candidate
   - id: last30days
     name: "last30days"
     type: retained-specialist
-    description: "Research what people actually say about any topic in the last 30 days. Pulls posts and engagement from Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and the web. Includes a doctor healt..."
+    domain: web-research
+    category: "Web Research & Consensus"
+    description: "Research what people actually say about any topic in the last 30 days. Pulls posts and engagement from Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and the web. Includes a doctor health check to diagnose broken or missing sources."
     canonical_path: CAPABILITIES/retained-specialists/last30days
     sources_count: 1
     status: candidate
   - id: rev-engineer
     name: "rev-engineer"
     type: retained-specialist
-    description: "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decom..."
+    domain: safety-qa
+    category: "Binary & System Reverse Engineering"
+    description: "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide reconstruction."
     canonical_path: CAPABILITIES/retained-specialists/rev-engineer
     sources_count: 1
     status: candidate
   - id: scrapling
     name: "scrapling"
     type: retained-specialist
-    description: "High-performance web scraping and stealth crawling framework with HTTP/3, TLS fingerprint impersonation, Cloudflare Turnstile bypass, concurrent spiders, adaptive element parsing, and clean RAG markdo..."
+    domain: web-research
+    category: "Web Research & Stealth Scraping"
+    description: "High-performance web scraping and stealth crawling framework with HTTP/3, TLS fingerprint impersonation, Cloudflare Turnstile bypass, concurrent spiders, adaptive element parsing, and clean RAG markdown conversion."
     canonical_path: CAPABILITIES/retained-specialists/scrapling
     sources_count: 1
     status: candidate
   - id: skillforge
     name: "skillforge"
     type: retained-specialist
-    description: "Use when creating, improving, finding, or auditing agent skills - the user says 'create a skill', 'do I have a skill for X', 'improve the X skill', 'which skill should I use', asks whether a skill exi..."
+    domain: docs-meta
+    category: "Skill Lifecycle Engineering"
+    description: "Create, improve, find, validate, test, evaluate, package, or health-check agent skills, including duplicate detection, stale skill detection, and trigger collision analysis."
     canonical_path: CAPABILITIES/retained-specialists/skillforge
     sources_count: 1
     status: candidate
   - id: motionsites-web-builder
     name: "motionsites-web-builder"
     type: retained-specialist
+    domain: design
+    category: "Cinematic Landing Pages"
     description: "Build award-level, cinematic websites, landing pages and hero sections, or detailed prompts for Lovable, Bolt and v0, using top MotionSites designs, real media and a screenshot-and-fix loop."
     canonical_path: CAPABILITIES/retained-specialists/motionsites-web-builder
     sources_count: 1
@@ -105,6 +155,8 @@ capabilities:
   - id: awwwards
     name: "awwwards"
     type: retained-specialist
+    domain: design
+    category: "Creative Web & Motion"
     description: "Build award-caliber websites from a one-line prompt. Uses Awwwards Site of the Day bar (concept, art direction, typography, motion choreography, WebGL, page transitions, browser QA)."
     canonical_path: CAPABILITIES/retained-specialists/awwwards
     sources_count: 1
@@ -112,6 +164,8 @@ capabilities:
   - id: jury
     name: "jury"
     type: retained-specialist
+    domain: design
+    category: "Objective Site Auditing"
     description: "Score any website the way an Awwwards jury would, from evidence alone (LCP, CLS, FPS, axe, keyboard focus, hover feedback, SEO audit, blind critic model, ranked fixes)."
     canonical_path: CAPABILITIES/retained-specialists/jury
     sources_count: 1
@@ -119,6 +173,8 @@ capabilities:
   - id: boardui
     name: "boardui"
     type: retained-specialist
+    domain: design
+    category: "Agentic React Design System"
     description: "React design system for agentic interfaces. Build dashboards and AI products with 69 source components, 400+ semantic tokens, React Aria accessibility, Tailwind CSS v4, RTL/direction support, and agent design rules."
     canonical_path: CAPABILITIES/retained-specialists/boardui
     sources_count: 1
@@ -126,6 +182,8 @@ capabilities:
   - id: lemo-opuscar
     name: "lemo-opuscar"
     type: retained-specialist
+    domain: design
+    category: "Algorithmic Film Directing"
     description: "Direct and produce short films made entirely in code across 67 styles (Canvas, WebGL, 2D/3D). Features algorithmic frame-by-frame rendering, Kokoro TTS voice, procedural audio, and director guidelines."
     canonical_path: CAPABILITIES/retained-specialists/lemo-opuscar
     sources_count: 1
@@ -133,21 +191,126 @@ capabilities:
   - id: asd-ste100
     name: "asd-ste100"
     type: retained-specialist
-    description: "Use when English text must be parsed without ambiguity by AI agents or downstream systems (tool descriptions, error messages, inter-agent instructions, system prompts, schemas, ADRs) or when explaining technical concepts with minimum cognitive load. Enforces ASD-STE100 (Simplified Technical English, Issue 9) or Andrej Karpathy's 80% Pragmatic Mode: short sentences, active voice, approved vocabulary, max 3-word noun clusters, no progressive/passive forms, and 4 cognitive modalities (text, Mermaid diagrams, interactive HTML, video scripts)."
+    domain: docs-meta
+    category: "Controlled Technical English"
+    description: "Enforces ASD-STE100 (Simplified Technical English, Issue 9) or Andrej Karpathy's 80% Pragmatic Mode: short sentences, active voice, approved vocabulary, max 3-word noun clusters, no progressive/passive forms, and 4 cognitive modalities."
     canonical_path: CAPABILITIES/retained-specialists/asd-ste100
     sources_count: 2
     status: candidate
   - id: karpathy-guidelines
     name: "karpathy-guidelines"
     type: retained-specialist
-    description: "Behavioral guidelines to reduce common LLM coding mistakes, derived from Andrej Karpathy observations. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria."
+    domain: engineering
+    category: "Behavioral Engineering Discipline"
+    description: "Behavioral guidelines to reduce common LLM coding mistakes, derived from Andrej Karpathy observations. Enforces Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution."
     canonical_path: CAPABILITIES/retained-specialists/karpathy-guidelines
     sources_count: 1
     status: candidate
   - id: stageshow
     name: "stageshow"
     type: retained-specialist
-    description: "Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser and app windows, dashboards, phones, notifications, terminals, bento grids and cursor walkthroughs, framed, masked and cropped the way a marketing page, feature card or docs hero needs them."
+    domain: design
+    category: "Faux UI & Interaction Motion"
+    description: "Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser and app windows, dashboards, phones, notifications, terminals, bento grids and cursor walkthroughs."
     canonical_path: CAPABILITIES/retained-specialists/stageshow
     sources_count: 1
+    status: candidate
+  - id: logo-design
+    name: "logo-design"
+    type: retained-specialist
+    domain: design
+    category: "Brand Identity & SVG Engineering"
+    description: "Professional logo and brand-mark design, from brief to production files: geometric SVG construction, 1400+ classified reference library, optical refinement, SVG quality audit, multi-scale concept sheets, and export toolset."
+    canonical_path: CAPABILITIES/retained-specialists/logo-design
+    sources_count: 1
+    status: candidate
+  - id: real-engineering
+    name: "real-engineering"
+    type: retained-specialist
+    domain: engineering
+    category: "Software Engineering & Architecture"
+    description: "Rigorous software engineering disciplines derived from Matt Pocock (refreshed to 6634aff): design-tree grilling (/grill-me, /grill-with-docs), Ousterhout deep modules, domain modeling (GLOSSARY.md & ADRs), tracer-bullet specs/tickets, wayfinder, perfect-docs, ea, and TDD bug diagnosis."
+    canonical_path: CAPABILITIES/retained-specialists/real-engineering
+    sources_count: 1
+    status: candidate
+  - id: egm
+    name: "egm"
+    type: retained-specialist
+    domain: engineering
+    category: "Spec-Driven Development (SDD)"
+    description: "Spec-Driven Development (SDD) via Google's Elephant-Goldfish Model (EGM): long-context elephant drafting (/egm-brainstorm, /egm-draft), stateless zero-context goldfish review swarms (/egm-review, /egm-review-loop), architecture bootstrapping, and drift auditing."
+    canonical_path: CAPABILITIES/retained-specialists/egm
+    sources_count: 1
+    status: candidate
+  - id: firecrawl
+    name: "firecrawl"
+    type: retained-specialist
+    domain: web-research
+    category: "Web Research & Extraction"
+    description: "Search, scrape, crawl, and interact with the web via Firecrawl CLI. Fast, clean markdown LLM context, scientific paper research index, coding questions developer index, US legal/gov index, Alexandria workflow tools, and anti-bot bypass."
+    canonical_path: CAPABILITIES/retained-specialists/firecrawl
+    sources_count: 1
+    status: candidate
+  - id: billion-context
+    name: "billion-context"
+    type: retained-specialist
+    domain: engineering
+    category: "Memory & Context Engineering"
+    description: "Universal context-compression and memory management proxy (bili). Layered, reversible summaries preserving prefix-cache hit rates (95-97%) across long-lived coding agent sessions."
+    canonical_path: CAPABILITIES/retained-specialists/billion-context
+    sources_count: 1
+    status: candidate
+  - id: agent-desktop
+    name: "agent-desktop"
+    type: retained-specialist
+    domain: automation
+    category: "Desktop Automation & Computer Use"
+    description: "Operate desktop applications across Linux (AT-SPI), macOS (AX API), and Windows (UI Automation) via accessibility trees. Semantic actions without pixel matching, DOM-like ref tracking, stdio MCP server, and C ABI library."
+    canonical_path: CAPABILITIES/retained-specialists/agent-desktop
+    sources_count: 1
+    status: candidate
+  - id: agent-browser
+    name: "agent-browser"
+    type: retained-specialist
+    domain: automation
+    category: "Browser Automation & Navigation"
+    description: "Fast native Rust CLI driving Chrome/Chromium via raw CDP daemon. Accessibility-tree snapshots with compact @eN element refs, session isolation, streaming dashboard, and specialized automation for Electron apps, Slack, and WebMCP."
+    canonical_path: CAPABILITIES/retained-specialists/agent-browser
+    sources_count: 1
+    status: candidate
+  - id: playwright-cli
+    name: "playwright-cli"
+    type: retained-specialist
+    domain: automation
+    category: "Browser Automation & E2E Testing"
+    description: "Token-efficient browser automation CLI with direct ref actions, Playwright test suite runner, automated test generator, live interactive screencast dashboard, tracing, network mocking, and state persistence."
+    canonical_path: CAPABILITIES/retained-specialists/playwright-cli
+    sources_count: 1
+    status: candidate
+  - id: engineering-playbooks
+    name: "engineering-playbooks"
+    type: retained-specialist
+    domain: engineering
+    category: "Operational Engineering Playbooks & Review"
+    description: "Synthesized operational playbooks and review lenses from pstack (Cursor), cli-for-agent, continual-learning, gstack, obra/superpowers, and engineering-corpus: hillclimbing, runtime/trace forensics, blast-radius proof, statecharts, subagent execution, git worktrees, review reception, gate integrity, and prior-art citation receipts."
+    canonical_path: CAPABILITIES/retained-specialists/engineering-playbooks
+    sources_count: 4
+    status: candidate
+  - id: runtime-guard
+    name: "runtime-guard"
+    type: retained-specialist
+    domain: safety-qa
+    category: "Runtime Command & Edit Safety Guard"
+    description: "Self-contained POSIX/Bash PreToolUse safety hooks adapted from gstack (careful, freeze, unfreeze, guard). Intercepts destructive shell commands and enforces fail-closed directory-scoped edit boundaries with zero Bun dependency."
+    canonical_path: CAPABILITIES/retained-specialists/runtime-guard
+    sources_count: 1
+    status: candidate
+  - id: karpathy-ml-lab
+    name: "karpathy-ml-lab"
+    type: retained-specialist
+    domain: ml-research
+    category: "ML & Autonomous LLM Research"
+    description: "Operational guide and stdlib results.tsv ledger CLI for Andrej Karpathy's ML and LLM repositories (autoresearch, nanochat, nanoGPT, llm.c, micrograd, llm-council, rendergit). Enforces fixed-budget experiments, immutable eval boundaries, simplicity criterion, and parity checks."
+    canonical_path: CAPABILITIES/retained-specialists/karpathy-ml-lab
+    sources_count: 7
     status: candidate

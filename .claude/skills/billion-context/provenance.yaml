@@ -1,0 +1,12 @@
+capability:
+  id: billion-context
+  name: billion-context
+  version: 0.1.213
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: ranxianglei/billion-context
+    repository: https://github.com/ranxianglei/billion-context.git
+    upstream_commit: 4446301708c0fc7d75c8b5749ffb7b1f8319a9b9
+    contribution: [universal context-compression proxy, acp-kernel hierarchical compression, multi-generational context folding, reversible decompression, prefix cache preserving, storage cleanup CLI]
+    integration_type: retained

@@ -2,7 +2,7 @@
 """GraviDex Capability Verification & Governance Test Suite.
 
 Verifies:
-  1. Complete capability presence (8 curated packs + 13 retained specialists = 21 total).
+  1. Complete capability presence (8 curated packs + 24 retained specialists = 32 total).
   2. SKILL.md validity and required frontmatter (name, description, name matches directory).
   3. Valid provenance.yaml mapping to preserved upstream sources.
   4. Progressive disclosure references structure in curated capability packs.
@@ -38,16 +38,27 @@ EXPECTED_CURATED = [
 ]
 
 EXPECTED_RETAINED = [
+    "agent-browser",
+    "agent-desktop",
     "agentshield",
     "asd-ste100",
     "awwwards",
+    "billion-context",
     "boardui",
+    "egm",
+    "engineering-playbooks",
+    "firecrawl",
     "jury",
     "karpathy-guidelines",
+    "karpathy-ml-lab",
     "last30days",
     "lemo-opuscar",
+    "logo-design",
     "motionsites-web-builder",
+    "playwright-cli",
+    "real-engineering",
     "rev-engineer",
+    "runtime-guard",
     "scrapling",
     "skillforge",
     "stageshow",
@@ -89,10 +100,10 @@ class TestGravidexCapabilities(unittest.TestCase):
         self.assertEqual(found, sorted(EXPECTED_CURATED))
 
     def test_retained_specialist_count_and_names(self):
-        """Assert exactly 13 retained specialists exist with expected names."""
+        """Assert exactly 24 retained specialists exist with expected names."""
         self.assertTrue(RETAINED_DIR.is_dir(), "CAPABILITIES/retained-specialists directory must exist")
         found = sorted([d.name for d in RETAINED_DIR.iterdir() if d.is_dir()])
-        self.assertEqual(len(found), 13, f"Expected 13 retained specialists, found {len(found)}")
+        self.assertEqual(len(found), 24, f"Expected 24 retained specialists, found {len(found)}")
         self.assertEqual(found, sorted(EXPECTED_RETAINED))
 
     def test_skill_md_validity_all_capabilities(self):
@@ -109,7 +120,7 @@ class TestGravidexCapabilities(unittest.TestCase):
             self.assertEqual(fm.get("name"), cap_dir.name, f"Frontmatter name must match folder in {cap_dir.name}")
 
     def test_provenance_files_exist_and_map_to_sources(self):
-        """Assert all 19 capabilities contain provenance.yaml referencing valid snapshots."""
+        """Assert all 32 capabilities contain provenance.yaml referencing valid snapshots."""
         all_caps = list(CURATED_DIR.iterdir()) + list(RETAINED_DIR.iterdir())
         for cap_dir in all_caps:
             if not cap_dir.is_dir():
@@ -174,10 +185,10 @@ class TestGravidexCapabilities(unittest.TestCase):
                     self.assertIsNone(match, f"Dangerous pipe-to-shell installer detected in {p}")
 
     def test_capability_registry_yaml_consistency(self):
-        """Assert capability-registry.yaml lists all 21 capabilities."""
+        """Assert capability-registry.yaml lists all 32 capabilities."""
         self.assertTrue(CAP_REGISTRY_FILE.is_file(), "capability-registry.yaml must exist")
         content = CAP_REGISTRY_FILE.read_text(encoding="utf-8")
-        self.assertIn("total_capabilities: 21", content)
+        self.assertIn("total_capabilities: 32", content)
         for name in EXPECTED_CURATED + EXPECTED_RETAINED:
             self.assertIn(f"id: {name}", content, f"Capability {name} missing from registry")
 

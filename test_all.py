@@ -219,6 +219,66 @@ SUITES = [
         "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
         "cwd": _resolve_suite_cwd("stageshow"),
         "description": "Stageshow Faux UI Interaction & Cursor Choreography Engine"
+    },
+    {
+        "name": "real-engineering",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("real-engineering"),
+        "description": "Real Engineering & Grilling Engine (Matt Pocock 39-Skill Suite)"
+    },
+    {
+        "name": "egm",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("egm"),
+        "description": "Elephant-Goldfish Model (Google EGM Zero-Context Review Swarm)"
+    },
+    {
+        "name": "firecrawl",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("firecrawl"),
+        "description": "Firecrawl Web Context & Extraction Engine (Search, Scrape, Crawl, Alexandria)"
+    },
+    {
+        "name": "billion-context",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("billion-context"),
+        "description": "billion-context Universal Memory & Context Compression Engine (bili)"
+    },
+    {
+        "name": "agent-desktop",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("agent-desktop"),
+        "description": "agent-desktop Native OS Computer Use & Accessibility Automation Engine"
+    },
+    {
+        "name": "agent-browser",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("agent-browser"),
+        "description": "agent-browser Fast CDP Browser Automation & Accessibility Engine"
+    },
+    {
+        "name": "playwright-cli",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("playwright-cli"),
+        "description": "playwright-cli Browser Automation, Test Generation & Screencast Engine"
+    },
+    {
+        "name": "engineering-playbooks",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("engineering-playbooks"),
+        "description": "Engineering Playbooks, Forensics, Blast-Radius & Review Lenses (pstack + gstack)"
+    },
+    {
+        "name": "runtime-guard",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("runtime-guard"),
+        "description": "Runtime Guard Destructive Command & Directory Freeze Hooks (gstack)"
+    },
+    {
+        "name": "karpathy-ml-lab",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("karpathy-ml-lab"),
+        "description": "Karpathy ML Lab & Autoresearch Experiment Ledger CLI"
     }
 ]
 

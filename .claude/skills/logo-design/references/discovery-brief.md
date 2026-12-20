@@ -106,7 +106,7 @@ off-topic remarks often open new avenues, but keep the conversation focused on o
 - **The organisation's history**, its current identity, past identity efforts and how they shaped perception.
   Previous logos often reveal useful patterns or pitfalls.
 - **The competitive landscape**: collect competitor marks, note colours, shapes, type, and what they all share.
-  Map them (e.g. on axes like *traditional  modern*, *playful  serious*) to find open territory.
+  Map them (e.g. on axes like *traditional ↔ modern*, *playful ↔ serious*) to find open territory.
 - **Category conventions** via the bundled library. Examples:
   ```bash
   python3 scripts/search_library.py --industry payments-fintech --format table

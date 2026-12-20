@@ -1,31 +1,26 @@
 # GraviDex
 
-[![Capabilities](https://img.shields.io/badge/capabilities-21%20active-success.svg)](./CAPABILITIES/capability-registry.yaml)
-[![Tests](https://img.shields.io/badge/tests-29%2F29%20passed%20(100%25)-brightgreen.svg)](./test_all.py)
-[![Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib)-success.svg)](#system-requirements--prerequisites)
+[![Capabilities](https://img.shields.io/badge/capabilities-32%20active-success.svg)](./CAPABILITIES/capability-registry.yaml)
+[![Tests](https://img.shields.io/badge/tests-41%2F41%20passed%20(100%25)-brightgreen.svg)](./test_all.py)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib)-success.svg)](#system-requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20OpenCode%20%7C%20Claude%20Code-purple.svg)](#quickstart--installation-tracks)
+[![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20OpenCode%20%7C%20Claude%20Code-purple.svg)](#quickstart-and-usage)
 
-> A curated, modular capability library for Google Antigravity IDE, OpenCode, and Claude Code. Built on the Python standard library with zero runtime dependencies.
+> A modular capability library for Google Antigravity IDE, OpenCode, and Claude Code. All core scripts use the Python standard library and POSIX shell with zero runtime dependencies.
 
-[CAPABILITIES](./CAPABILITIES/capability-registry.yaml) • [INSTALLATION](#quickstart--installation-tracks) • [SHARING](./SHARING.md) • [CONTRIBUTING](./CONTRIBUTING.md) • [LICENSE](./LICENSE)
+[CAPABILITIES](./CAPABILITIES/capability-registry.yaml) | [INSTALLATION](#quickstart-and-usage) | [SHARING](./SHARING.md) | [CONTRIBUTING](./CONTRIBUTING.md) | [SECURITY](./SECURITY.md) | [CHANGELOG](./CHANGELOG.md) | [LICENSE](./LICENSE)
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Architecture & Data Flow](#architecture--data-flow)
-- [The 21 Active Capabilities Matrix](#the-21-active-capabilities-matrix)
-- [System Requirements & Prerequisites](#system-requirements--prerequisites)
-- [Quickstart & Installation Tracks](#quickstart--installation-tracks)
-  - [Interactive Setup (Recommended)](#interactive-setup-recommended)
-  - [Track 1: Google Antigravity IDE](#track-1-google-antigravity-ide)
-  - [Track 2: Claude Code CLI](#track-2-claude-code-cli)
-  - [Track 3: OpenCode CLI](#track-3-opencode-cli)
-  - [Track 4: Project-Local Workspace](#track-4-project-local-workspace)
-- [Packaging & Sharing](#packaging--sharing)
-- [Unified Verification Harness](#unified-verification-harness)
+- [Architecture](#architecture)
+- [Capabilities (32 Active, 7 Domains)](#capabilities-32-active-7-domains)
+- [System Requirements](#system-requirements)
+- [Quickstart and Usage](#quickstart-and-usage)
+- [Packaging and Sharing](#packaging-and-sharing)
+- [Verification Harness](#verification-harness)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -33,58 +28,45 @@
 
 ## Overview
 
-AI coding agents often struggle with four common failure modes: agreeing with broken code without executing verification tests, defaulting to cluttered visual interfaces with generic glow effects, introducing unnecessary third-party dependencies for single-line changes, and loading dozens of overlapping skills that exhaust the context window.
+AI coding agents fail in four common ways. They report done before they run tests. They fill context windows with duplicate skills. They ignore repository conventions. They run destructive shell commands or delete failing tests.
 
-GraviDex is designed for developers, engineering teams, and autonomous agents to solve these problems. It replaces hundreds of loose, conflicting skill files with a curated library of 21 modular capabilities (8 domain packs and 13 focused specialist tools). Each capability follows progressive disclosure: the agent loads a compact entry point first, reading deeper reference guides and executing sandboxed tools only when needed.
+GraviDex targets developers, engineering teams, and AI agent operators who need reliable workflows. It solves these problems with **32 modular capabilities** across **7 domains**. The library contains 8 curated domain packs and 24 focused specialist tools.
+
+Each capability uses progressive disclosure. The agent reads a short `SKILL.md` file first. It loads reference guides and scripts only when the task needs them.
+
+Key upstream sources synthesized into GraviDex:
+
+- `cursor/plugins` (`pstack`, `cli-for-agent`, `continual-learning`) adds hillclimbing, runtime forensics, trace forensics, blast-radius proofs, statecharts, and agent CLI design.
+- `garrytan/gstack` adds POSIX `PreToolUse` runtime guards (`careful`, `freeze`, `unfreeze`, `guard`), Gate Integrity rules, PR receipts, and review lenses.
+- `obra/superpowers` adds subagent execution with a ruling ledger, anti-sycophancy review reception, git worktree detection, and safe branch cleanup.
+- `ymcbzrgn/engineering-corpus` adds commit-pinned prior-art citations and automated license-class receipts.
+- `mattpocock/skills` refreshes `real-engineering` to commit `6634aff` across 39 composable skills.
+- `karpathy/*` adds `karpathy-ml-lab` for `autoresearch`, `nanochat`, `nanoGPT`, `llm.c`, `micrograd`, `llm-council`, and `rendergit`.
 
 ---
 
-## Architecture & Data Flow
+## Architecture
 
-GraviDex organizes capabilities into two distinct scopes. When an agent receives a prompt, it resolves the required capability from the central registry, reviews the compact guidelines in `SKILL.md`, and pulls targeted references on demand:
-
-```text
-+-------------------------------------------------------------------------+
-|                              USER PROMPT                                |
-+-------------------------------------------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                  AGENT HARNESS (Antigravity / Claude / OpenCode)        |
-+-------------------------------------------------------------------------+
-                                     |
-                    Resolves capability from registry
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                          GRAVIDEX CAPABILITIES                          |
-|                                                                         |
-|  Curated Capability Packs (8)          Retained Specialists (11)        |
-|  ├── autonomous-agent-engineering      ├── agentshield   ├── rev-engineer|
-|  ├── backend-engineering               ├── asd-ste100    ├── scrapling   |
-|  ├── design-systems                    ├── awwwards      ├── skillforge  |
-|  ├── frontend-engineering              ├── boardui                       |
-|  ├── interface-design                  ├── jury                          |
-|  ├── quality-engineering               ├── last30days                    |
-|  ├── security-audit                    ├── lemo-opuscar                  |
-|  └── technical-documentation           └── motionsites-web-builder       |
-+-------------------------------------------------------------------------+
-         |                                           |
-         v                                           v
-+-----------------------------+             +-----------------------------+
-|   Progressive Disclosure    |             |   Pure Python / Zero Pip    |
-|   SKILL.md  ──▶ references/  |             |   Deterministic execution   |
-|             ──▶ scripts/    |             |   Verified by test_all.py   |
-+-----------------------------+             +-----------------------------+
+```mermaid
+flowchart TD
+    A["User Prompt"] --> B["Agent Harness (Antigravity / Claude / OpenCode)"]
+    B --> C["CAPABILITIES/capability-registry.yaml (32 Active)"]
+    C --> D["Curated Packs (8)"]
+    C --> E["Retained Specialists (24)"]
+    D --> F["Compact SKILL.md Entrypoint"]
+    E --> F
+    F --> G["references/ (Load on Demand)"]
+    F --> H["scripts/ (Zero-Dep Stdlib / POSIX)"]
+    H --> I["test_all.py (41 Parallel Suites)"]
 ```
 
 ### Directory Structure
 
 ```text
 gravidex/
-├── CAPABILITIES/                             # Active Capability Library
-│   ├── capability-registry.yaml              # Central registry of all 21 capabilities
-│   ├── curated/                              # Curated domain packs (8 packs)
+├── CAPABILITIES/
+│   ├── capability-registry.yaml              # Central registry (32 capabilities, 7 domains)
+│   ├── curated/                              # 8 consolidated domain packs
 │   │   ├── autonomous-agent-engineering/
 │   │   ├── backend-engineering/
 │   │   ├── design-systems/
@@ -93,169 +75,229 @@ gravidex/
 │   │   ├── quality-engineering/
 │   │   ├── security-audit/
 │   │   └── technical-documentation/
-│   └── retained-specialists/                 # Independent specialist tools (13 tools)
+│   └── retained-specialists/                 # 24 focused specialist tools
+│       ├── agent-browser/
+│       ├── agent-desktop/
 │       ├── agentshield/
 │       ├── asd-ste100/
 │       ├── awwwards/
+│       ├── billion-context/
 │       ├── boardui/
+│       ├── egm/
+│       ├── engineering-playbooks/
+│       ├── firecrawl/
 │       ├── jury/
 │       ├── karpathy-guidelines/
+│       ├── karpathy-ml-lab/
 │       ├── last30days/
 │       ├── lemo-opuscar/
+│       ├── logo-design/
 │       ├── motionsites-web-builder/
+│       ├── playwright-cli/
+│       ├── real-engineering/
 │       ├── rev-engineer/
+│       ├── runtime-guard/
 │       ├── scrapling/
 │       ├── skillforge/
 │       └── stageshow/
-├── .agents/skills/                           # Pre-synchronized Antigravity workspace skills
-├── .claude/skills/                           # Pre-synchronized Claude Code workspace skills
-├── .opencode/skills/                         # Pre-synchronized OpenCode workspace skills
-├── install.sh                                # Cross-platform shell installer
-├── install.py                                # Standard library Python installer
-├── package.py                                # Archive and release packager
-└── test_all.py                               # 31-suite parallel verification harness
+├── .agents/skills/                           # Antigravity workspace mirror
+├── .claude/skills/                           # Claude Code workspace mirror
+├── .opencode/skills/                         # OpenCode workspace mirror
+├── install.sh                                # POSIX shell installer (9 bundles)
+├── install.py                                # Python stdlib installer (9 bundles)
+├── package.py                                # Release archive builder
+└── test_all.py                               # 41-suite parallel test runner
 ```
 
-Capabilities are organized into two tiers:
-
-- Eight curated capability packs consolidate broad disciplines, including frontend architecture, backend services, and autonomous agent orchestration, into single entry points backed by structured reference guides.
-- Thirteen retained independent specialists provide focused, single-purpose tools for security analysis, controlled language validation, faux UI choreography, web scraping, reverse engineering, and cinematic rendering.
-
 ---
 
-## The 21 Active Capabilities Matrix
+## Capabilities (32 Active, 7 Domains)
 
-| Capability ID | Category | Core Workflows & Integrated Disciplines |
+### 1. Core Engineering and Architecture (`--bundle engineering`)
+
+| Capability ID | Tier | Scope |
 | :--- | :---: | :--- |
-| **`autonomous-agent-engineering`** | Curated Pack | Minimal diff discipline (Ponytail), 14-domain self-interrogation (Socratic), multi-agent deliberation (Court, Arena), model routing & 429 failover (Model Router), Impeccable lifecycle, ECC memory vault. |
-| **`backend-engineering`** | Curated Pack | Production API design, Express/Next.js API routes, cross-language error handling (TS/Python/Go), and Model Context Protocol (MCP) server architecture. |
-| **`design-systems`** | Curated Pack | Design token foundations (TypeUI 67 themes), Sanzo Wada Japanese color matrix (348 palettes), SVG brand identity (Logo Design), and editorial diagramming (Diagram Design). |
-| **`frontend-engineering`** | Curated Pack | React/Next.js component architecture, state management, render optimization, Three.js WebGL scenes, and Playwright browser QA. |
-| **`interface-design`** | Curated Pack | Apple Human Interface Guidelines (HIG), UI/UX Pro Max rules (22 frameworks), 9-pass anti-slop redline craft, and taste motion calibration. |
-| **`quality-engineering`** | Curated Pack | Test-driven development (TDD guide, 80%+ coverage), empirical verification gates (Rigor), E2E automation, and formal evaluation harness. |
-| **`security-audit`** | Curated Pack | OWASP Top 10 vulnerability hunting, coverage ledgers, AST security analysis, and static security reviews. |
-| **`technical-documentation`** | Curated Pack | README-driven development (50-point rubric), Architectural Decision Records (ADRs), codebase onboarding guides, and git collaboration workflows. |
-| **`agentshield`** | Specialist | Hardened security auditor for agent harnesses, MCP configurations, hook safety, and prompt injection detection. |
-| **`asd-ste100`** | Specialist | Simplified Technical English (Issue 9) & Karpathy 80% Pragmatic Mode. Zero-ambiguity agent instructions, tool schemas, 4 cognitive modalities, and deterministic Python linter. |
-| **`awwwards`** | Specialist | Award-caliber site builder from one-line prompts. Art direction, typography, motion choreography, WebGL (OGL), page transitions, and browser QA to Awwwards Site of the Day bar. |
-| **`boardui`** | Specialist | React design system for agentic interfaces: 69 source components, 400+ semantic tokens, React Aria accessibility, Tailwind CSS v4, RTL/direction support, and agent design rules. |
-| **`jury`** | Specialist | Objective website scoring the way an Awwwards jury would. Blind critic model, automated audits (LCP, CLS, FPS, axe a11y, hover feedback, SEO), ranked fixes. |
-| **`karpathy-guidelines`** | Specialist | Behavioral guidelines to reduce common LLM coding mistakes: 4 core pillars (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution) and pitfall prevention. |
-| **`last30days`** | Specialist | Real-time cross-platform social consensus, crowd pulse, and temporal research engine. |
-| **`lemo-opuscar`** | Specialist | Algorithmic film directing and production engine: 67 styles, Canvas/WebGL deterministic rendering, Kokoro TTS voice, procedural audio, and director manual. |
-| **`motionsites-web-builder`** | Specialist | Award-level cinematic landing page engine, 40 prompt examples, media shelf (50+ videos, 30 cutouts), 55+ motion recipes, and Playwright screenshot QA loop. |
-| **`rev-engineer`** | Specialist | Reverse engineering binary router and deconstruction tools for native, web, and packaged targets. |
-| **`scrapling`** | Specialist | Adaptive web scraping, stealth browsing, and anti-bot bypass. |
-| **`skillforge`** | Specialist | Autonomous agent skill lifecycle management, specification generation, regression testing, and ecosystem doctor. |
-| **`stageshow`** | Specialist | Faux product UI engine: interactive React components, cursor arcs, Dynamic Island/macOS chrome geometry, and contact-sheet frame verification. |
+| **`autonomous-agent-engineering`** | Curated Pack | Minimal diffs (Ponytail), 14-domain checks (Socratic), Court/Arena debates, Model Router failover, memory vault, and context compaction. |
+| **`backend-engineering`** | Curated Pack | REST API design, Express/Next.js routes, typed error boundaries (TS/Python/Go), and MCP server architecture. |
+| **`frontend-engineering`** | Curated Pack | React/Next.js architecture, state management, render tuning, Three.js WebGL, and Playwright UI checks. |
+| **`billion-context`** | Specialist | Context compression proxy (`bili`). Builds reversible summaries and keeps 95-97% prefix-cache hit rates. |
+| **`egm`** | Specialist | Google Elephant-Goldfish Model. Separates long-context drafting from stateless zero-context review swarms. |
+| **`engineering-playbooks`** | Specialist | Operational playbooks and review lenses from `pstack`, `gstack`, `obra/superpowers`, and `engineering-corpus`. Covers hillclimb, forensics, blast-radius proof, statecharts, subagent runs, git worktrees, review reception, gate integrity, and prior-art receipts. |
+| **`karpathy-guidelines`** | Specialist | Four LLM coding rules: Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution. |
+| **`real-engineering`** | Specialist | Matt Pocock's 39 skills (`6634aff`): `grill-me`, `grill-with-docs`, deep modules, `GLOSSARY.md` and ADRs, tracer-bullet tickets, `wayfinder`, `perfect-docs`, `ea`, and TDD bug diagnosis. |
+
+### 2. Quality, Verification and Safety (`--bundle safety-qa`)
+
+| Capability ID | Tier | Scope |
+| :--- | :---: | :--- |
+| **`quality-engineering`** | Curated Pack | TDD (80%+ coverage), Playwright E2E, eval harnesses, Rigor gates, Gate Integrity (RH-1 to RH-4), and commit-bound PR receipts. |
+| **`security-audit`** | Curated Pack | OWASP Top 10 checks, coverage ledgers, AST analysis, and secure code-review workflows. |
+| **`agentshield`** | Specialist | Static auditor for agent configs (`.claude/`, `.agents/`, `.opencode/`). Finds secrets, wildcard rules, hook flaws, MCP CVEs, and prompt injection. |
+| **`rev-engineer`** | Specialist | Reverse engineering router for native, managed, Electron/JS, firmware, and browser targets. |
+| **`runtime-guard`** | Specialist | Self-contained POSIX/Bash `PreToolUse` hooks from `gstack`. Blocks or warns on destructive commands and locks edits to one directory. Needs no Bun. |
+
+### 3. ML and Autonomous Research (`--bundle ml-research`)
+
+This bundle installs `karpathy-ml-lab`, `karpathy-guidelines`, and `engineering-playbooks`.
+
+| Capability ID | Tier | Scope |
+| :--- | :---: | :--- |
+| **`karpathy-ml-lab`** | Specialist | Guides and stdlib `results.tsv` ledger CLI for `autoresearch`, `nanochat`, `nanoGPT`, `llm.c`, `micrograd`, `llm-council`, and `rendergit`. Enforces fixed budgets, frozen evals, simplicity rules, and C/CUDA parity checks. |
+
+### 4. Computer Use and Browser Automation (`--bundle automation`)
+
+| Capability ID | Tier | Scope |
+| :--- | :---: | :--- |
+| **`agent-browser`** | Specialist | Native Rust CLI for Chrome/Chromium over CDP. Uses `@eN` refs, session isolation, live streams, and Electron/Slack/WebMCP modules. |
+| **`agent-desktop`** | Specialist | OS computer use through accessibility trees (`AT-SPI`, `AX API`, `UI Automation`). Runs headless ref actions with MCP and C ABI support. |
+| **`playwright-cli`** | Specialist | Token-efficient Playwright CLI. Supports ref actions, test generation, traces, network mocks, video capture, and a live screencast dashboard. |
+
+### 5. Web Research and Extraction (`--bundle web-research`)
+
+| Capability ID | Tier | Scope |
+| :--- | :---: | :--- |
+| **`firecrawl`** | Specialist | Clean markdown extraction, deep crawls, paper index, developer docs index, US legal index, and Alexandria workflows. |
+| **`last30days`** | Specialist | Recent cross-platform consensus across Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and the web. |
+| **`scrapling`** | Specialist | Adaptive web scraper and stealth crawler with HTTP/3, TLS impersonation, Cloudflare bypass, and RAG markdown output. |
+
+### 6. Design and Creative Systems (`--bundle design`)
+
+| Capability ID | Tier | Scope |
+| :--- | :---: | :--- |
+| **`design-systems`** | Curated Pack | TypeUI 67 themes, Sanzo Wada 348 palettes, SVG brand marks, and 45 editorial diagram types. |
+| **`interface-design`** | Curated Pack | Apple HIG, 22-framework UI/UX rules, 9-pass anti-slop redlines, Swiss typography, and motion tuning. |
+| **`awwwards`** | Specialist | Builds award-grade sites from short prompts with art direction, WebGL (OGL), transitions, and browser QA. |
+| **`boardui`** | Specialist | React design system for agent apps: 69 components, 400+ tokens, React Aria, Tailwind CSS v4, and RTL support. |
+| **`jury`** | Specialist | Scores sites with a blind critic and automated checks (LCP, CLS, FPS, axe, hover state, SEO). |
+| **`lemo-opuscar`** | Specialist | Produces short code-rendered films in 67 Canvas/WebGL styles with Kokoro TTS and procedural audio. |
+| **`logo-design`** | Specialist | Designs geometric SVG marks with 1,400+ reference logos, optical audits, and export tools. |
+| **`motionsites-web-builder`** | Specialist | Builds cinematic landing pages with 40 prompt examples, media shelf, 55+ motion recipes, and Playwright QA. |
+| **`stageshow`** | Specialist | Builds faux product UI demos with React chrome, cursor arcs, device frames, and contact-sheet checks. |
+
+### 7. Documentation, Language and Meta-Skills (`--bundle docs-meta`)
+
+| Capability ID | Tier | Scope |
+| :--- | :---: | :--- |
+| **`technical-documentation`** | Curated Pack | README 50-point rubric, ADRs, onboarding maps, Humanizer prose polish, and Git commit workflows. |
+| **`asd-ste100`** | Specialist | Simplified Technical English (Issue 9) and Karpathy 80% Mode with a stdlib linter and 4 cognitive modalities. |
+| **`skillforge`** | Specialist | Creates, tests, checks, packages, and audits agent skills. Detects duplicates and trigger collisions. |
 
 ---
 
-## System Requirements & Prerequisites
+## System Requirements
 
-| Package | Minimum Version | Necessity | Purpose |
+| Tool | Minimum Version | Requirement | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Python** | 3.10+ | **Mandatory** | Core runtime for linters, inspectors, and parallel test harness. |
-| **Bash** | 4.0+ | Optional | Shell installer (`install.sh`). |
-| **Node.js** | Node 18+ | Optional | Only needed if executing live AST validators in `secure-audit` or `rev-engineer` MCP. |
-
-> [!NOTE]
-> There are zero external dependencies or pip wheels to install. All engines, BM25 indexers, and test runners use the native Python standard library.
+| **Python** | 3.10+ | Required | Runs linters, validators, ledger CLIs, packager, and `test_all.py`. |
+| **Bash** | 4.0+ | Recommended | Runs `install.sh` and `runtime-guard` hooks. |
+| **Node.js** | 18+ | Optional | Needed only for AST validators or external CLI tools. |
 
 ---
 
-## Quickstart & Installation Tracks
+## Quickstart and Usage
 
-### Interactive Setup (Recommended)
-Run the guided interactive installer:
+### Example Workflow
+
+Run a quick check, install a domain bundle, and execute a bundled CLI tool:
 
 ```bash
-# Using Bash (Linux / macOS):
+./install.sh --bundle engineering --global
+./install.sh --bundle safety-qa --global
+python3 -B CAPABILITIES/retained-specialists/karpathy-ml-lab/scripts/experiment_ledger.py init results.tsv
+```
+
+### Interactive Setup
+
+Run the guided installer on your platform:
+
+```bash
+# Linux or macOS
 ./install.sh
 
-# Using Python (Windows / Linux / macOS):
+# Windows, Linux, or macOS
 python3 install.py
 ```
 
-### Track 1: Google Antigravity IDE
-Install all 21 capabilities globally into your Antigravity configuration directory (`~/.gemini/config/skills`):
+### Install by Domain Bundle
+
+Choose only the domain bundle your project needs:
 
 ```bash
+./install.sh --bundle engineering --global
+./install.sh --bundle safety-qa --global
+./install.sh --bundle ml-research --global
+./install.sh --bundle automation --global
+./install.sh --bundle web-research --global
+./install.sh --bundle design --global
+./install.sh --bundle docs-meta --global
+```
+
+Use `--bundle curated` for the 8 domain packs or `--bundle specialists` for the 24 specialist tools. Run `--list` to view all 32 names.
+
+### Install All 32 Capabilities by Harness
+
+```bash
+# Antigravity IDE (global or project)
 ./install.sh --all --global
-```
-
-### Track 2: Claude Code CLI
-Install capabilities globally into Claude Code (`~/.claude/skills`):
-
-```bash
-./install.sh --all --claude
-```
-
-### Track 3: OpenCode CLI
-Install capabilities globally into OpenCode (`~/.config/opencode/skills`):
-
-```bash
-./install.sh --all --opencode
-```
-
-### Track 4: Project-Local Workspace
-If you want capabilities installed directly into your current project:
-
-```bash
-# For Antigravity (.agents/skills):
 ./install.sh --all --project
 
-# For Claude Code (.claude/skills):
+# Claude Code CLI (global or project)
+./install.sh --all --claude
 ./install.sh --all --claude-project
 
-# For OpenCode (.opencode/skills):
+# OpenCode CLI (global or project)
+./install.sh --all --opencode
 ./install.sh --all --opencode-project
 ```
 
 ---
 
-## Packaging & Sharing
+## Packaging and Sharing
 
-GraviDex includes an automated distribution packager that creates clean, self-contained archives containing only the capabilities and installers:
+Run the packager to generate clean release archives under `dist/`:
 
 ```bash
 python3 -B package.py
 ```
 
-This generates:
-- `dist/gravidex.zip`: Universal ZIP archive ready to share via Discord, Telegram, Slack, or Google Drive.
-- `dist/gravidex.tar.gz`: Standard Unix gzip tarball.
-- `dist/gravidex-pack/`: Antigravity Plugin folder ready to drop into `~/.gemini/config/plugins/`.
-- `dist/checksums.sha256`: Cryptographic verification hashes.
+The command creates four outputs:
 
-For detailed instructions on sharing, see [SHARING.md](./SHARING.md).
+- `dist/gravidex.zip`: Universal ZIP archive of all 32 capabilities and installers.
+- `dist/gravidex.tar.gz`: Standard gzip tarball.
+- `dist/gravidex-pack/`: Antigravity plugin folder for `~/.gemini/config/plugins/`.
+- `dist/checksums.sha256`: SHA-256 verification hashes.
+
+Read [SHARING.md](./SHARING.md) for distribution options.
 
 ---
 
-## Unified Verification Harness
+## Verification Harness
 
-Run the unified test runner anytime to confirm all 29 sandboxes and capabilities are operational:
+Run all 41 parallel test suites across isolated sandboxes to test every capability:
 
 ```bash
 python3 -B test_all.py
 ```
 
-Expected output:
+Set `TMPDIR=/home/hamza/.tmp` if host `/tmp` is full. On CI runners without optional host binaries, `firecrawl` and `bili` CLI checks skip cleanly.
+
 ```text
 ========================================================================
           GRAVIDEX CAPABILITY & SKILLS SUITE - TEST RUNNER
 ========================================================================
-Mode: High-Performance Parallel (29 suites across isolated sandboxes)
+Mode: High-Performance Parallel (41 suites across isolated sandboxes)
 
-  [gravidex-capabilities   ] PASS in 0.238s (Layer B Curated & Retained Capability Verification (9 tests))
-  [gravidex-governance     ] PASS in 0.344s (Governance, Identity & Zero-Emoji Verification (8 tests))
-  [capability-validator    ] PASS in 0.055s (Deterministic Structural & Frontmatter Validator)
-  [rebuild-drift-engine    ] PASS in 0.122s (Three-Way Upstream Drift & Rebuild Verification)
+  [gravidex-capabilities   ] PASS (Layer B Curated & Retained Capability Verification (9 tests))
+  [gravidex-governance     ] PASS (Governance, Identity & Zero-Emoji Verification (8 tests))
+  [capability-validator    ] PASS (Deterministic Structural & Frontmatter Validator)
+  [engineering-playbooks   ] PASS (Engineering Playbooks, Forensics, Blast-Radius & Review Lenses)
+  [runtime-guard           ] PASS (Runtime Guard Destructive Command & Directory Freeze Hooks)
+  [karpathy-ml-lab         ] PASS (Karpathy ML Lab & Autoresearch Experiment Ledger CLI)
   ...
-  [asd-ste100              ] PASS in 1.735s (ASD-STE100 Simplified Technical English & Karpathy 80% Engine)
+  [playwright-cli          ] PASS (playwright-cli Browser Automation, Test Generation & Screencast Engine)
 
 ========================================================================
-Total Suite Runtime: 2.071s | Result: ALL PASS (100%)
+Result: ALL PASS (100%)
 ========================================================================
 ```
 
@@ -263,15 +305,17 @@ Total Suite Runtime: 2.071s | Result: ALL PASS (100%)
 
 ## Contributing
 
-Contributions, bug reports, and new capabilities are welcome. Please ensure that:
-1. All capabilities maintain zero external runtime dependencies (Python standard library first).
-2. Strict zero-emoji compliance is maintained across code, tests, documentation, and commits.
-3. `python3 -B test_all.py` passes with a 100% success rate.
+Follow four rules for every contribution:
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
+1. Use the Python standard library and POSIX shell with zero runtime dependencies.
+2. Do not add emoji characters to code, tests, docs, or commit messages.
+3. Keep zero broken relative links and zero pipe-to-shell install commands.
+4. Check that `python3 -B scripts/validate.py --capabilities` and `python3 -B test_all.py` pass 100%.
+
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you open a pull request.
 
 ---
 
 ## License
 
-GraviDex is open-source software licensed under the [MIT License](./LICENSE).
+GraviDex uses the [MIT License](./LICENSE).

@@ -67,3 +67,4 @@ ASD-STE100 limits modal verbs to prevent hedging:
 - **DO NOT**: Clear operational prohibition (*Do not open the valve*).
 - **MAY**: Permitted only to express formal authorization or possibility (*The administrator may grant read permissions*).
 - **Avoid**: *should*, *could*, *might*, *ought to*. These indicate subjective advice or weak recommendations that create confusion.
+

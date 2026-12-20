@@ -1,0 +1,17 @@
+capability:
+  id: playwright-cli
+  name: playwright-cli
+  version: 0.1.25
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: microsoft/playwright-cli
+    repository: https://github.com/microsoft/playwright-cli.git
+    upstream_commit: c872a33cec77fa03c28fa7c6d1ad99d15d04ce42
+    contribution:
+      - Token-efficient browser automation CLI with direct ref actions
+      - Playwright test runner, generator, and visual test debugger
+      - Tracing, HAR capture, video recording, and state persistence
+      - Visual show dashboard with multi-session live screencast and remote takeover
+      - Cookies, LocalStorage, network request mocking, and WebMCP client
+    integration_type: retained

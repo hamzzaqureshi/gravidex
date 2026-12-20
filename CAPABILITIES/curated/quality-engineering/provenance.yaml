@@ -34,3 +34,8 @@ sources:
     upstream_commit: b38be6a7f6350964d59328b52f0624e1d1d552d1
     contribution: [mechanical stop hook preventing rationalization]
     integration_type: merged
+  - source_id: garrytan/gstack
+    repository: https://github.com/garrytan/gstack.git
+    upstream_commit: 521e722436164211ede8e4e0e10539e390960cc8
+    contribution: [gate integrity anti-reward-hacking catalog, commit-bound PR verification receipts]
+    integration_type: merged

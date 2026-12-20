@@ -1,0 +1,44 @@
+capability:
+  id: engineering-playbooks
+  name: engineering-playbooks
+  version: 1.1.0
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: cursor/plugins
+    repository: https://github.com/cursor/plugins.git
+    upstream_commit: 6e5454d3122958dd6a90e7299668a37cf2440ec3
+    license: MIT
+    contribution:
+      - pstack operational playbooks (hillclimb, runtime/trace forensics, perf, bug-fix, babysit, shipping, session-pickup, pause-safely, opening-a-pr)
+      - pstack techniques (blast-radius, interrogate, statechart, verification-skill authoring)
+      - cli-for-agent patterns for agent-friendly CLIs
+      - continual-learning high-signal AGENTS.md updates
+    integration_type: synthesized
+  - source_id: garrytan/gstack
+    repository: https://github.com/garrytan/gstack.git
+    upstream_commit: 521e722436164211ede8e4e0e10539e390960cc8
+    license: MIT
+    contribution:
+      - Pre-landing diff review checklist (review/checklist.md)
+      - Gate Integrity anti-reward-hacking catalog (review/gate-integrity.md)
+      - Specialist review lenses synthesis (api-contract, data-migration, reliability, state-machines, security, performance)
+    integration_type: synthesized
+  - source_id: obra/superpowers
+    repository: https://github.com/obra/superpowers.git
+    upstream_commit: 522986dabe61efd8bee711a6ffe30df679cf6195
+    license: MIT
+    contribution:
+      - Subagent-driven development with rulings-not-stalls ledger (subagent-driven-development)
+      - Anti-sycophancy code review reception (receiving-code-review)
+      - Native-first git worktree isolation (using-git-worktrees)
+      - Safe branch finishing protecting uncommitted files (finishing-a-development-branch)
+    integration_type: synthesized
+  - source_id: ymcbzrgn/engineering-corpus
+    repository: https://github.com/ymcbzrgn/engineering-corpus.git
+    upstream_commit: 532c228774ec7956580aae74bd62631aa590dde0
+    license: MIT
+    contribution:
+      - Commit-pinned prior-art citation and automated license-class receipt protocol
+      - Untrusted external repository evidence and prompt-injection flagging rules
+    integration_type: synthesized

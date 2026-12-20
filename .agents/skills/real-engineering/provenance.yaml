@@ -1,0 +1,13 @@
+capability:
+  id: real-engineering
+  name: real-engineering
+  version: 1.4.0
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: mattpocock/skills
+    repository: https://github.com/mattpocock/skills.git
+    upstream_commit: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
+    contribution: [Skills For Real Engineers, design-tree grilling engine, Ousterhout deep module architecture, domain modeling and ADRs, tracer-bullet ticket graphs, bug diagnosis loop, 39 composable engineering and productivity skills]
+    integration_type: retained
+

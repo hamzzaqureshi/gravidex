@@ -1,0 +1,12 @@
+capability:
+  id: firecrawl
+  name: firecrawl
+  version: 1.29.0
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: firecrawl/skills
+    repository: https://github.com/firecrawl/skills.git
+    upstream_commit: 8d14def18186ebf1c04ba32850d5bf19be660fc2
+    contribution: [Firecrawl CLI, semantic web search, markdown scraping, developer index, scientific paper research index, US legal/gov index, Alexandria workflow tools, interactive browser session]
+    integration_type: retained

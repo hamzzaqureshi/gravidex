@@ -91,3 +91,4 @@ Delete meaningless marketing superlatives, or replace them with measurable empir
 | *blazing-fast* | Subjective filler | State the exact latency in milliseconds (*response time < 15ms*). |
 | *state-of-the-art* | Unsubstantiated boast | Delete. Name the benchmark or version. |
 | *game-changer* | Empty hyperbole | Delete. State the specific performance delta. |
+

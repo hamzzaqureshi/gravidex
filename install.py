@@ -19,26 +19,37 @@ import shutil
 import subprocess
 import sys
 
-# Active GraviDex Capabilities (8 Curated Packs + 13 Retained Specialists = 21 Total)
+# Active GraviDex Capabilities (8 Curated Packs + 24 Retained Specialists = 32 Total)
 SKILLS = [
     ("autonomous-agent-engineering", "Core agent engineering: Ponytail minimal diffs, Socratic gates, Court & Arena deliberation, Model Router"),
     ("backend-engineering", "Production REST APIs, Express/Next.js routes, cross-language typed error boundaries, and MCP servers"),
     ("design-systems", "Design tokens, TypeUI 67 themes, Sanzo Wada historical palettes, SVG brand identity, and editorial diagrams"),
     ("frontend-engineering", "React/Next.js component patterns, render optimization, Three.js WebGL scenes, and Playwright browser QA"),
     ("interface-design", "Apple HIG craft, 22-framework UI/UX guidelines, 9-pass anti-slop redline, and Swiss typography"),
-    ("quality-engineering", "Test-driven development (TDD, 80%+ coverage), empirical verification gates (Rigor), and formal eval harnesses"),
+    ("quality-engineering", "Test-driven development (TDD, 80%+ coverage), Rigor verification gates, gate integrity, and PR receipts"),
     ("security-audit", "OWASP Top 10 hunting, coverage ledgers, AST security analysis, and static code reviews"),
     ("technical-documentation", "README-driven development (50-point rubric), Architectural Decision Records (ADRs), onboarding guides, git workflows"),
+    ("agent-browser", "Fast native Rust CLI for browser automation via CDP with accessibility-tree snapshots"),
+    ("agent-desktop", "Computer use CLI and MCP server for operating macOS, Windows, and Linux apps via accessibility trees"),
     ("agentshield", "Security auditor for AI agent harnesses, MCP configurations, hook safety, and prompt injection detection"),
     ("asd-ste100", "Simplified Technical English (Issue 9) & Karpathy 80% Pragmatic Mode: zero-ambiguity agent instructions and linter"),
     ("awwwards", "Award-caliber website builder from one-line prompt: art direction, WebGL, page transitions, browser QA"),
+    ("billion-context", "Universal context-compression and memory management proxy: multi-generational summaries and storage cleanup"),
     ("boardui", "React design system for agentic interfaces: 69 source components, 400+ semantic tokens, React Aria, Tailwind CSS v4"),
+    ("egm", "Spec-Driven Development (SDD): Google Elephant-Goldfish Model, zero-context review swarms, architecture bootstrapping, and drift reporting"),
+    ("engineering-playbooks", "Synthesized playbooks & review lenses from pstack, cli-for-agent, continual-learning, and gstack"),
+    ("firecrawl", "Firecrawl web context API: semantic web search, markdown scraping, developer index, scientific paper research index, and US legal/gov index"),
     ("jury", "Objective website scoring the way an Awwwards jury would: blind critic model, LCP/CLS/FPS/a11y audits, ranked fixes"),
     ("karpathy-guidelines", "Behavioral guidelines to reduce common LLM coding mistakes: 4 core pillars and pitfall prevention"),
+    ("karpathy-ml-lab", "Operational guide & results.tsv ledger CLI for Karpathy ML repos (autoresearch, nanochat, nanoGPT, llm.c, micrograd)"),
     ("last30days", "Real-time cross-platform social consensus, crowd pulse, and temporal research engine"),
     ("lemo-opuscar", "Algorithmic film directing and production in code: 67 styles, deterministic rendering, TTS voice, procedural audio"),
+    ("logo-design", "Geometric and typographic SVG identity design, 1400+ classified reference library, optical refinement, and export tools"),
     ("motionsites-web-builder", "Award-level cinematic landing pages: 40 prompt examples, media shelf, 55+ motion recipes, screenshot QA"),
+    ("playwright-cli", "Token-efficient browser automation, Playwright test generation, and visual screencast dashboard"),
+    ("real-engineering", "Matt Pocock Real Engineering (refreshed): grilling, deep modules, domain modeling, tracer tickets, wayfinder, ea, perfect-docs"),
     ("rev-engineer", "Reverse engineering target router and deconstruction tools for native, web, and packaged binaries"),
+    ("runtime-guard", "Self-contained PreToolUse hooks for destructive command warnings and fail-closed directory edit locks"),
     ("scrapling", "Adaptive web scraping, stealth browsing, Cloudflare Turnstile bypass, and concurrent spiders"),
     ("skillforge", "Autonomous agent skill lifecycle management, specification generation, regression testing, and doctor"),
     ("stageshow", "Faux product UI, hero interaction loops, cursor arcs, device geometry, and contact-sheet verification"),
@@ -56,42 +67,77 @@ BUNDLES = {
         "technical-documentation",
     ],
     "specialists": [
+        "agent-browser",
+        "agent-desktop",
         "agentshield",
         "asd-ste100",
         "awwwards",
+        "billion-context",
         "boardui",
+        "egm",
+        "engineering-playbooks",
+        "firecrawl",
         "jury",
         "karpathy-guidelines",
+        "karpathy-ml-lab",
         "last30days",
         "lemo-opuscar",
+        "logo-design",
         "motionsites-web-builder",
+        "playwright-cli",
+        "real-engineering",
         "rev-engineer",
+        "runtime-guard",
         "scrapling",
         "skillforge",
-        "stageshow",
-    ],
-    "design": [
-        "design-systems",
-        "interface-design",
-        "frontend-engineering",
-        "awwwards",
-        "boardui",
-        "jury",
-        "motionsites-web-builder",
-        "lemo-opuscar",
         "stageshow",
     ],
     "engineering": [
         "autonomous-agent-engineering",
         "backend-engineering",
+        "frontend-engineering",
+        "billion-context",
+        "egm",
+        "engineering-playbooks",
+        "karpathy-guidelines",
+        "real-engineering",
+    ],
+    "safety-qa": [
         "quality-engineering",
         "security-audit",
-        "technical-documentation",
         "agentshield",
-        "asd-ste100",
-        "karpathy-guidelines",
         "rev-engineer",
+        "runtime-guard",
+    ],
+    "ml-research": [
+        "karpathy-ml-lab",
+        "karpathy-guidelines",
+        "engineering-playbooks",
+    ],
+    "automation": [
+        "agent-browser",
+        "agent-desktop",
+        "playwright-cli",
+    ],
+    "web-research": [
+        "firecrawl",
+        "last30days",
         "scrapling",
+    ],
+    "design": [
+        "design-systems",
+        "interface-design",
+        "awwwards",
+        "boardui",
+        "jury",
+        "lemo-opuscar",
+        "logo-design",
+        "motionsites-web-builder",
+        "stageshow",
+    ],
+    "docs-meta": [
+        "technical-documentation",
+        "asd-ste100",
         "skillforge",
     ],
 }
@@ -125,11 +171,19 @@ def list_skills():
     print("-" * 72)
     for idx, (name, desc) in enumerate(SKILLS, 1):
         print(f"  {idx:>2}. {name:<30} - {desc}")
-    print("\nCurated Bundles:")
-    print(f"  - curated     (8 packs): {', '.join(BUNDLES['curated'])}")
-    print(f"  - specialists ({len(BUNDLES['specialists'])} skills): {', '.join(BUNDLES['specialists'])}")
-    print(f"  - design      ({len(BUNDLES['design'])} skills): {', '.join(BUNDLES['design'])}")
-    print(f"  - engineering ({len(BUNDLES['engineering'])} skills): {', '.join(BUNDLES['engineering'])}")
+    print("\nBundles (Tiers + 7 Standardized Domains):")
+    for b_name in [
+        "curated",
+        "specialists",
+        "engineering",
+        "safety-qa",
+        "ml-research",
+        "automation",
+        "web-research",
+        "design",
+        "docs-meta",
+    ]:
+        print(f"  - {b_name:<12} ({len(BUNDLES[b_name]):>2} skills): {', '.join(BUNDLES[b_name])}")
     print("-" * 72)
     sys.exit(0)
 
@@ -195,26 +249,36 @@ def prompt_selection(all_names):
 
     # 2. Scope Selection
     print("\nStep 2: Choose capabilities to install:")
-    print("  1) Install All 21 Capabilities [Recommended - Complete Suite]")
-    print("  2) Curated Capability Packs    (8 packs: autonomous-agent, backend, design, frontend...)")
-    print(f"  3) Retained Specialists        ({len(BUNDLES['specialists'])} skills: agentshield, asd-ste100, boardui, jury...)")
-    print(f"  4) Design & Frontend Bundle    ({len(BUNDLES['design'])} skills: design-systems, interface-design, boardui...)")
-    print(f"  5) Engineering Bundle          ({len(BUNDLES['engineering'])} skills: autonomous-agent, backend, quality, security...)")
-    print("  6) Custom Pick                 (select by numbers e.g. 1, 8, 15)\n")
+    print(f"  1) Install All {len(all_names)} Capabilities [Recommended - Complete Suite]")
+    print(f"  2) Curated Capability Packs    ({len(BUNDLES['curated'])} packs)")
+    print(f"  3) Retained Specialists        ({len(BUNDLES['specialists'])} skills)")
+    print(f"  4) Engineering & Architecture  ({len(BUNDLES['engineering'])} skills)")
+    print(f"  5) Safety, QA & Verification   ({len(BUNDLES['safety-qa'])} skills)")
+    print(f"  6) ML & Autonomous Research    ({len(BUNDLES['ml-research'])} skills)")
+    print(f"  7) Computer & Browser Auto     ({len(BUNDLES['automation'])} skills)")
+    print(f"  8) Web Research & Extraction   ({len(BUNDLES['web-research'])} skills)")
+    print(f"  9) Design & Creative Systems   ({len(BUNDLES['design'])} skills)")
+    print(f" 10) Docs, Language & Meta       ({len(BUNDLES['docs-meta'])} skills)")
+    print(" 11) Custom Pick                 (select by numbers e.g. 1, 8, 15)\n")
 
-    s_choice = input("Select skills [1-6] (default: 1): ").strip() or "1"
+    s_choice = input("Select skills [1-11] (default: 1): ").strip() or "1"
 
+    choice_map = {
+        "2": "curated",
+        "3": "specialists",
+        "4": "engineering",
+        "5": "safety-qa",
+        "6": "ml-research",
+        "7": "automation",
+        "8": "web-research",
+        "9": "design",
+        "10": "docs-meta",
+    }
     if s_choice == "1":
         selected = all_names
-    elif s_choice == "2":
-        selected = BUNDLES["curated"]
-    elif s_choice == "3":
-        selected = BUNDLES["specialists"]
-    elif s_choice == "4":
-        selected = BUNDLES["design"]
-    elif s_choice == "5":
-        selected = BUNDLES["engineering"]
-    elif s_choice == "6":
+    elif s_choice in choice_map:
+        selected = BUNDLES[choice_map[s_choice]]
+    elif s_choice == "11":
         print("\nAvailable capabilities:")
         for idx, (name, _) in enumerate(SKILLS, 1):
             print(f"  {idx:>2}) {name}")
@@ -277,11 +341,22 @@ def main():
 
     parser.add_argument(
         "-a", "--all", action="store_true",
-        help="Install all 19 capabilities without prompting"
+        help="Install all 32 capabilities without prompting"
     )
     parser.add_argument(
-        "-b", "--bundle", choices=["curated", "specialists", "design", "engineering"],
-        help="Install a curated bundle of capabilities"
+        "-b", "--bundle",
+        choices=[
+            "curated",
+            "specialists",
+            "engineering",
+            "safety-qa",
+            "ml-research",
+            "automation",
+            "web-research",
+            "design",
+            "docs-meta",
+        ],
+        help="Install a tier or domain bundle of capabilities"
     )
     parser.add_argument(
         "-s", "--skills", metavar="LIST",

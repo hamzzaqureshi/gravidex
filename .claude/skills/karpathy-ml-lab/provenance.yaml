@@ -1,0 +1,49 @@
+capability:
+  id: karpathy-ml-lab
+  name: karpathy-ml-lab
+  version: 1.0.0
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: karpathy/autoresearch
+    repository: https://github.com/karpathy/autoresearch.git
+    upstream_commit: 228791fb499afffb54b46200aca536f79142f117
+    license: MIT
+    contribution: [Autonomous single-GPU LLM research loop, program.md protocol, results.tsv schema, simplicity criterion]
+    integration_type: adapted
+  - source_id: karpathy/nanochat
+    repository: https://github.com/karpathy/nanochat.git
+    upstream_commit: 92d63d4e8bb4df75c3b71618f31ddde2378b2bcd
+    license: MIT
+    contribution: [Full-stack LLM pipeline structure, depth scaling dial, CORE metric, speedrun workflow]
+    integration_type: adapted
+  - source_id: karpathy/nanoGPT
+    repository: https://github.com/karpathy/nanoGPT.git
+    upstream_commit: 3adf61e154c3fe3fca428ad6bc3818b27a3b8291
+    license: MIT
+    contribution: [Legacy GPT-2 training, config overrides, finetuning, sampling]
+    integration_type: adapted
+  - source_id: karpathy/llm.c
+    repository: https://github.com/karpathy/llm.c.git
+    upstream_commit: f1e2ace651495b74ae22d45d1723443fd00ecd3a
+    license: MIT
+    contribution: [C/CUDA training workflow, CPU/GPU parity tests, precision flags]
+    integration_type: adapted
+  - source_id: karpathy/micrograd
+    repository: https://github.com/karpathy/micrograd.git
+    upstream_commit: 7bc720e951fe422b8f8814aa5aa1b64121d26b4c
+    license: MIT
+    contribution: [Scalar autograd reference verification]
+    integration_type: adapted
+  - source_id: karpathy/llm-council
+    repository: https://github.com/karpathy/llm-council.git
+    upstream_commit: 92e1fccb1bdcf1bab7221aa9ed90f9dc72529131
+    license: MIT
+    contribution: [Three-stage anonymized multi-LLM peer-review and chairman synthesis pattern]
+    integration_type: adapted
+  - source_id: karpathy/rendergit
+    repository: https://github.com/karpathy/rendergit.git
+    upstream_commit: 14d7a58c0f4d815a3447f25e9ef1088c7e9ade84
+    license: MIT
+    contribution: [Static HTML and CXML repository flattening for LLM review]
+    integration_type: adapted

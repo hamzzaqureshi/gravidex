@@ -49,7 +49,7 @@ Tone rules of thumb:
 - Heavier weights read strong/confident; lighter weights read elegant/quiet (but fragile at small sizes).
 - Wide proportions feel stable and expansive; condensed feel efficient, urgent, editorial.
 - Lowercase feels approachable; uppercase feels monumental. Title case is the neutral default.
-- Serif  sans pairing in one mark can express "heritage + modern" (e.g. a classic ampersand in a modern gothic name).
+- Serif ↔ sans pairing in one mark can express "heritage + modern" (e.g. a classic ampersand in a modern gothic name).
 
 ## 3. Custom vs. existing type
 

@@ -1,7 +1,38 @@
 # GraviDex Changelog
 
-All notable changes, migrations, audits, and security updates for GraviDex are documented in this file.
-The format is based on Keep a Changelog.
+This file records all notable changes to GraviDex.
+The format follows Keep a Changelog.
+
+---
+
+## [3.0.0] - 2026-12-20
+
+### Added
+- **7 Standardized Domains and 9 Installer Bundles:** Grouped all capabilities into `engineering`, `safety-qa`, `ml-research`, `automation`, `web-research`, `design`, and `docs-meta`, plus tier bundles `curated` and `specialists`.
+- **11 Active Specialist Capabilities (21 to 32 Total):**
+  - `agent-browser`: Native Rust CDP browser CLI with `@eN` refs, live streams, and Electron, Slack, and WebMCP modules.
+  - `agent-desktop`: OS computer use via native accessibility trees (`AT-SPI`, `AX API`, `UI Automation`).
+  - `billion-context`: Context compression proxy (`bili`) with reversible summaries and prefix-cache preservation.
+  - `egm`: Google Elephant-Goldfish Model for drafting and stateless zero-context review swarms.
+  - `engineering-playbooks`: Synthesized playbooks and review lenses from `cursor/plugins@6e5454d` (`pstack`, `cli-for-agent`, `continual-learning`), `garrytan/gstack@521e722`, `obra/superpowers@522986d`, and `ymcbzrgn/engineering-corpus@532c228`.
+  - `firecrawl`: Clean markdown extraction, deep crawls, paper index, developer docs index, and US legal index.
+  - `karpathy-ml-lab`: Operational guides and stdlib `results.tsv` ledger CLI for `autoresearch`, `nanochat`, `nanoGPT`, `llm.c`, `micrograd`, `llm-council`, and `rendergit`.
+  - `logo-design`: Geometric SVG identity design with 1,400+ reference logos and audit scripts.
+  - `playwright-cli`: Token-efficient Playwright CLI with test generation, traces, mocks, and screencast dashboard.
+  - `real-engineering`: Composable engineering skills derived from `mattpocock/skills`.
+  - `runtime-guard`: Self-contained POSIX/Bash `PreToolUse` hooks (`careful`, `freeze`, `unfreeze`, `guard`) adapted from `garrytan/gstack` with zero Bun dependency.
+- **Prior-Art Citation and License Receipts:** Added commit-pinned citation rules and automated license-class receipts (`engineering-playbooks/references/techniques/prior-art-receipts.md`).
+- **Gate Integrity and PR Receipts:** Added RH-1 to RH-4 anti-reward-hacking rules and commit-bound PR verification receipts to `quality-engineering`.
+
+### Changed
+- **Refreshed `real-engineering`:** Synced to `mattpocock/skills@6634aff` across all 39 skills (renamed `chief-of-staff` to `ea`, added `perfect-docs`, removed `setup-pre-commit`).
+- **Registry v2.0.0:** Standardized `domain:` on all 32 entries in `CAPABILITIES/capability-registry.yaml` and fixed the truncated `agentshield` description.
+- **Installers and Packager:** Updated `install.py`, `install.sh`, and `package.py` to support all 32 capabilities and 9 bundles. Stored `runtime-guard` scripts under `scripts/` so release archives include them.
+- **Documentation:** Rewrote `README.md`, `CONTRIBUTING.md`, `SHARING.md`, `SECURITY.md`, and this release entry in ASD-STE100 80% Pragmatic Mode. Added a Mermaid architecture diagram to `README.md`.
+- **Verification Harness:** Expanded `test_all.py` from 31 to 41 parallel suites. Guarded optional host CLI checks in `firecrawl` and `billion-context` with `unittest.skipUnless` for clean CI runs.
+
+### Removed
+- Added `.tmp/` to `.gitignore` and removed local `.tmp/`, `__pycache__/`, and `*.pyc` cache artifacts.
 
 ---
 
@@ -78,46 +109,5 @@ The format is based on Keep a Changelog.
   - `scripts/rollback.sh`: Added instant non-destructive rollback capability.
   - `test_all.py`: Expanded to 26 suites, integrating capability verification, governance rules, and isolated sandboxes.
 - **Governance & Policy Artifacts:**
-  - Established `GOVERNANCE/` documentation: `SOURCE-PROVENANCE.md`, `CONSOLIDATION-POLICY.md`, `UPDATE-POLICY.md`, `QUALITY-STANDARDS.md`, `RELEASE-POLICY.md`.
-  - Established `AUDIT/` consolidation records: `PRE-CONSOLIDATION-INVENTORY.md`, `CONSOLIDATION-ARCHITECTURE.md`, `SKILL-CONSOLIDATION-MAP.md`, `SOURCE-MAPPING.md`, `CONSOLIDATION-REPORT.md`.
-- **Strict Compliance:**
-  - 100% zero-emoji enforcement across code, markdown, logs, and manifests.
-  - Zero external dependencies: pure Python standard library only.
-  - Non-destructive legacy quarantine staged in `QUARANTINE/legacy-runtime-backup/`.
-
----
-
-## [1.0.0] - 2026-11-04
-
-### Ecosystem Initialization & Governance Architecture
-- **Governance Framework:** Established `GRAVIDEX.md` master specification, operating rules, and supply-chain protocols.
-- **Central Registry:** Established `registry.yaml` tracking 44 skills (22 approved production skills, 22 candidate workflow skills) under `https://github.com/hamzzaqureshi/gravidex`.
-- **Directory Canonicalization:** Created `SKILLS/approved/`, `SKILLS/candidates/`, and `SKILLS/archived/` tiers to isolate production skills from candidates undergoing 7-day observation.
-- **Audit Reports Generated:**
-  - `AUDIT/INVENTORY.md`: Discovered and mapped 131 skill instances across repository root, canonical storage, Antigravity global (`~/.gemini/config/skills/`), and OpenCode.
-  - `AUDIT/QUALITY-REPORT.md`: Evaluated all 44 skills against the 100-point rubric (average quality score: 94.0/100).
-  - `AUDIT/SECURITY-REPORT.md`: Verified zero critical vulnerabilities and safe command execution across all skills.
-  - `AUDIT/COMPATIBILITY-REPORT.md`: Verified cross-platform execution readiness for Antigravity, OpenCode, and Claude Code.
-  - `AUDIT/UPDATE-REPORT.md`: Established baseline commit tracking for upstream provenance.
-
-### Security Remediation & Patches
-- **Safe Installer Patch (last30days):** Applied `PATCHES/last30days-safe-installer.patch` to neutralize unsafe `curl -fsSL ... | bash` patterns, replacing them with verified download-inspect-execute commands.
-- **Safe Installer Patch (writing-readme):** Applied `PATCHES/writing-readme-safe-installer.patch` in CLI documentation template.
-- **Runtime Binary Guard (test_all.py):** Applied `PATCHES/test-all-node-fallback.patch` to prevent test runner crashes in environments lacking a `node` runtime.
-
-### Automation Tooling
-- **Inventory Engine:** Implemented `scripts/inventory.py` and `scripts/inventory.sh`.
-- **Quality & Security Auditor:** Implemented `scripts/audit.py` and `scripts/audit.sh`.
-- **Structural Validator:** Implemented `scripts/validate.py` and `scripts/validate.sh`.
-- **Upstream Tracker:** Implemented `scripts/check-updates.py` and `scripts/check-updates.sh`.
-- **Platform Synchronizer:** Implemented `scripts/sync-skills.py` and `scripts/sync-skills.sh`.
-- **Automated Test Suite:** Created `TESTS/validation/test_skills.py` enforcing YAML frontmatter validation, zero emoji compliance, and supply-chain safety.
-
----
-
-## [0.9.0] - 2026-10-29
-
-### Production Skills Suite Baseline
-- Established original 21 production skills in repository root.
-- Integrated `model-router` for resilient 429 rate-limit failover across DeepSeek, Claude, and Qwen.
-- Implemented high-performance parallel test runner `test_all.py` executing 21 isolated sandboxes.
+  - Established `GRAVIDEX.md`, `AGENTS.md`, `SHARING.md`, `CONTRIBUTING.md`, `SECURITY.md`, and `CHANGELOG.md`.
+  - Enforced strict zero-emoji compliance and supply-chain safety across all files.

@@ -68,5 +68,5 @@ and new marks for long signals confusion. Update guidelines and asset libraries 
 
 1. Diagnosis of the current mark (use the critique format in `critique.md`).
 2. Equity audit (what stays, what goes).
-3. 2–3 options along the evolution  revolution spectrum, each with before/after at the same sizes.
+3. 2–3 options along the evolution ↔ revolution spectrum, each with before/after at the same sizes.
 4. Recommendation and rollout considerations (cost of signage/vehicles/packaging changes, timing).
