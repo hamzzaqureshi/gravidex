@@ -2,7 +2,7 @@
 """Unified Test Suite for GraviDex Capabilities and Preserved Skills.
 
 Executes all unit, smoke, and validator tests across:
-  - GraviDex Layer B Capabilities (8 Curated Packs + 5 Retained Specialists)
+  - GraviDex Layer B Capabilities (8 Curated Packs + 24 Retained Specialists = 32 Active Capabilities)
   - GraviDex Governance, Identity & Supply-Chain Rules
   - Preserved Upstream Source Verification
 """
@@ -36,7 +36,7 @@ SUITES = [
         "name": "gravidex-capabilities",
         "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "TESTS/capability-tests"],
         "cwd": ROOT,
-        "description": "Layer B Curated & Retained Capability Verification (9 tests)"
+        "description": "Layer B Curated & Retained Capability Verification (10 tests)"
     },
     {
         "name": "gravidex-governance",

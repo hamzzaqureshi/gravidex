@@ -26,13 +26,17 @@ The format follows Keep a Changelog.
 
 ### Changed
 - **Refreshed `real-engineering`:** Synced to `mattpocock/skills@6634aff` across all 39 skills (renamed `chief-of-staff` to `ea`, added `perfect-docs`, removed `setup-pre-commit`).
-- **Registry v2.0.0:** Standardized `domain:` on all 32 entries in `CAPABILITIES/capability-registry.yaml` and fixed the truncated `agentshield` description.
-- **Installers and Packager:** Updated `install.py`, `install.sh`, and `package.py` to support all 32 capabilities and 9 bundles. Stored `runtime-guard` scripts under `scripts/` so release archives include them.
-- **Documentation:** Rewrote `README.md`, `CONTRIBUTING.md`, `SHARING.md`, `SECURITY.md`, and this release entry in ASD-STE100 80% Pragmatic Mode. Added a Mermaid architecture diagram to `README.md`.
+- **Registry v3.0.0:** Updated `CAPABILITIES/capability-registry.yaml` to version `3.0.0`. Marked all 32 entries `active`, standardized `domain:`, and fixed the truncated `agentshield` description.
+- **Installers and Packager:** Updated `install.py`, `install.sh`, and `package.py` to version `3.0.0` across 32 capabilities and 9 bundles. Added `CHANGELOG.md`, `AGENTS.md`, and `scripts/` to release archives.
+- **Synchronizer:** Added `--prune` to `scripts/sync-skills.py` to remove stale directories from workspace mirrors without changing unrelated global skills.
+- **Mirror Parity Test:** Added a 10th test in `TESTS/capability-tests/test_capabilities.py` to check `.agents/skills`, `.claude/skills`, and `.opencode/skills` parity.
+- **Documentation:** Rewrote `README.md`, `CONTRIBUTING.md`, `SHARING.md`, `SECURITY.md`, `AGENTS.md`, and this release entry in ASD-STE100 80% Pragmatic Mode. Reached 50/50 on the README scorecard. Added a Mermaid architecture diagram to `README.md`.
 - **Verification Harness:** Expanded `test_all.py` from 31 to 41 parallel suites. Guarded optional host CLI checks in `firecrawl` and `billion-context` with `unittest.skipUnless` for clean CI runs.
 
 ### Removed
-- Added `.tmp/` to `.gitignore` and removed local `.tmp/`, `__pycache__/`, and `*.pyc` cache artifacts.
+- Removed 18 obsolete legacy skill directories from `.claude/skills/` to match the 32 canonical capabilities.
+- Removed the unreferenced root image `ASD-STE100.png`.
+- Added `.tmp/` to `.gitignore` and removed local `.rigor/`, `QUARANTINE/`, `.tmp/`, `__pycache__/`, and `*.pyc` clutter.
 
 ---
 
@@ -81,8 +85,8 @@ The format follows Keep a Changelog.
 
 ### Capability Consolidation & Source Preservation Architecture
 - **Two-Layer Architecture:** Migrated GraviDex from an uncurated collection of 48 individual skills into a two-layer capability library:
-  - **Layer A (Source Library - `SOURCES/`):** Full, immutable upstream source archive preserving all 48 original skills across 6 upstream repositories (`hamzzaqureshi-gravidex`, `affaan-m-ecc`, `heydamir-unslop`, `dickwu-apple-design`, `affaan-m-agentshield`, `tripleyak-skillforge`) with `source-index.yaml` and `license-register.yaml`.
-  - **Layer B (Curated Capability Library - `CAPABILITIES/`):** 13 active runtime capabilities (8 Curated Capability Packs + 5 Retained Independent Specialists) exposed to Google Antigravity IDE, OpenCode, and Claude Code.
+  - **Layer A (Source Library - `SOURCES/`):** Full, immutable upstream source archive for 48 original skills across 6 upstream repositories. Covers `hamzzaqureshi-gravidex`, `affaan-m-ecc`, `heydamir-unslop`, `dickwu-apple-design`, `affaan-m-agentshield`, and `tripleyak-skillforge` with `source-index.yaml` and `license-register.yaml`.
+  - **Layer B (Curated Capability Library - `CAPABILITIES/`):** 13 active capabilities (8 curated packs and 5 specialists). Exposed to Antigravity IDE, OpenCode, and Claude Code.
 - **Cognitive & Token Footprint Reduction:**
   - Active runtime entry points reduced from 48 down to 13 (-73%).
   - Discovery `SKILL.md` word count reduced from 90,714 words down to ~14,200 words (-84%).

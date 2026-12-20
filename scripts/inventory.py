@@ -19,6 +19,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 SEARCH_LOCATIONS = [
+    ("Capabilities Curated", REPO_ROOT / "CAPABILITIES" / "curated"),
+    ("Capabilities Specialists", REPO_ROOT / "CAPABILITIES" / "retained-specialists"),
     ("Canonical Approved", REPO_ROOT / "SKILLS" / "approved"),
     ("Canonical Candidates", REPO_ROOT / "SKILLS" / "candidates"),
     ("Repository Root", REPO_ROOT),
@@ -144,8 +146,8 @@ def generate_markdown_report(inventory, seen_ids):
         "",
         "## Deployment Matrix by Scope",
         "",
-        "| Skill ID | Approved | Candidate | Root | Antigravity Global | Antigravity Workspace | OpenCode | Files | Size (KB) |",
-        "|:---|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|",
+        "| Skill ID | Capability | Approved | Candidate | Antigravity Global | Antigravity Workspace | OpenCode | Claude Code | Files | Size (KB) |",
+        "|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|",
     ]
 
     # Group by unique ID
@@ -155,17 +157,18 @@ def generate_markdown_report(inventory, seen_ids):
         primary = instances[0]
         scopes = seen_ids[s_id]
 
+        capability_mark = "CURATED" if "Capabilities Curated" in scopes else ("SPECIALIST" if "Capabilities Specialists" in scopes else "-")
         approved_mark = "YES" if "Canonical Approved" in scopes else "-"
         candidate_mark = "YES" if "Canonical Candidates" in scopes else "-"
-        root_mark = "YES" if "Repository Root" in scopes else "-"
         antigravity_global_mark = "YES" if "Antigravity Global" in scopes else "-"
         antigravity_ws_mark = "YES" if "Antigravity Workspace" in scopes else "-"
         opencode_mark = "YES" if ("OpenCode Global" in scopes or "OpenCode Workspace" in scopes) else "-"
+        claude_mark = "YES" if ("Claude Code Global" in scopes or "Claude Code Workspace" in scopes) else "-"
 
         size_kb = round(primary["total_size_bytes"] / 1024, 1)
 
         lines.append(
-            f"| `{s_id}` | {approved_mark} | {candidate_mark} | {root_mark} | {antigravity_global_mark} | {antigravity_ws_mark} | {opencode_mark} | {primary['file_count']} | {size_kb} KB |"
+            f"| `{s_id}` | {capability_mark} | {approved_mark} | {candidate_mark} | {antigravity_global_mark} | {antigravity_ws_mark} | {opencode_mark} | {claude_mark} | {primary['file_count']} | {size_kb} KB |"
         )
 
     lines.extend([

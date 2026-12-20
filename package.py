@@ -96,6 +96,8 @@ SKILLS = [
 
 CORE_FILES = [
     "README.md",
+    "CHANGELOG.md",
+    "AGENTS.md",
     "SHARING.md",
     "LICENSE",
     "CONTRIBUTING.md",
@@ -170,6 +172,15 @@ def gather_files():
                 if should_include(rel):
                     files.append(p)
 
+    # Utility and validation scripts
+    scripts_dir = ROOT / "scripts"
+    if scripts_dir.is_dir():
+        for p in scripts_dir.rglob("*"):
+            if p.is_file():
+                rel = p.relative_to(ROOT)
+                if should_include(rel):
+                    files.append(p)
+
     # De-duplicate files while preserving order
     seen = set()
     unique_files = []
@@ -204,7 +215,7 @@ def make_plugin_bundle(plugin_dir: Path):
     manifest = {
         "name": "gravidex-pack",
         "description": "Curated suite of GraviDex modular AI coding capabilities (32 skills)",
-        "version": "2.0.0",
+        "version": "3.0.0",
         "author": "GraviDex Project",
         "skills": SKILLS
     }

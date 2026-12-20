@@ -74,7 +74,7 @@ CAPABILITIES/<tier>/<skill-name>/
 Run these commands after every edit:
 
 ```bash
-python3 -B scripts/sync-skills.py --capabilities
+python3 -B scripts/sync-skills.py --capabilities --prune
 python3 -B scripts/validate.py --capabilities
 python3 -B package.py
 python3 -B test_all.py

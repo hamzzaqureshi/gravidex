@@ -1,5 +1,6 @@
 # GraviDex
 
+[![Release](https://img.shields.io/badge/release-v3.0.0-blue.svg)](./CHANGELOG.md)
 [![Capabilities](https://img.shields.io/badge/capabilities-32%20active-success.svg)](./CAPABILITIES/capability-registry.yaml)
 [![Tests](https://img.shields.io/badge/tests-41%2F41%20passed%20(100%25)-brightgreen.svg)](./test_all.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib)-success.svg)](#system-requirements)
@@ -30,7 +31,7 @@
 
 AI coding agents fail in four common ways. They report done before they run tests. They fill context windows with duplicate skills. They ignore repository conventions. They run destructive shell commands or delete failing tests.
 
-GraviDex targets developers, engineering teams, and AI agent operators who need reliable workflows. It solves these problems with **32 modular capabilities** across **7 domains**. The library contains 8 curated domain packs and 24 focused specialist tools.
+GraviDex helps developers, engineering teams, and AI agent operators solve these failures. It provides **32 modular capabilities** across **7 domains**. The library contains 8 curated domain packs and 24 focused specialist tools.
 
 Each capability uses progressive disclosure. The agent reads a short `SKILL.md` file first. It loads reference guides and scripts only when the task needs them.
 
@@ -273,7 +274,7 @@ Read [SHARING.md](./SHARING.md) for distribution options.
 
 ## Verification Harness
 
-Run all 41 parallel test suites across isolated sandboxes to test every capability:
+Run all 41 parallel unittest and validation suites across isolated sandboxes:
 
 ```bash
 python3 -B test_all.py
@@ -287,7 +288,7 @@ Set `TMPDIR=/home/hamza/.tmp` if host `/tmp` is full. On CI runners without opti
 ========================================================================
 Mode: High-Performance Parallel (41 suites across isolated sandboxes)
 
-  [gravidex-capabilities   ] PASS (Layer B Curated & Retained Capability Verification (9 tests))
+  [gravidex-capabilities   ] PASS (Layer B Curated & Retained Capability Verification (10 tests))
   [gravidex-governance     ] PASS (Governance, Identity & Zero-Emoji Verification (8 tests))
   [capability-validator    ] PASS (Deterministic Structural & Frontmatter Validator)
   [engineering-playbooks   ] PASS (Engineering Playbooks, Forensics, Blast-Radius & Review Lenses)

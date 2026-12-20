@@ -1,4 +1,4 @@
-version: "2.0.0"
+version: "3.0.0"
 last_updated: "2026-12-20T00:00:00Z"
 total_capabilities: 32
 curated_packs_count: 8
@@ -34,7 +34,7 @@ capabilities:
     description: "Core discipline, orchestration, and decision-making for autonomous AI coding agents. Enforces minimal diffs (Ponytail Engine), silent self-interrogation across 14 engineering domains (Socratic), multi-agent deliberation (Court & Arena), multi-model resilience (Model Router), durable memory vault, and context budget management."
     canonical_path: CAPABILITIES/curated/autonomous-agent-engineering
     sources_count: 11
-    status: candidate
+    status: active
   - id: backend-engineering
     name: "backend-engineering"
     type: curated-pack
@@ -43,7 +43,7 @@ capabilities:
     description: "Architect and build production backend services, APIs, and agent connectors. Covers REST API design, Express/Next.js API routes, robust error handling across TypeScript/Python/Go, and Model Context Protocol (MCP) server architecture."
     canonical_path: CAPABILITIES/curated/backend-engineering
     sources_count: 4
-    status: candidate
+    status: active
   - id: design-systems
     name: "design-systems"
     type: curated-pack
@@ -52,7 +52,7 @@ capabilities:
     description: "Construct and maintain coherent design token systems, aesthetic theme registries, historical Japanese palettes, brand identity marks, and editorial diagrams. Combines 67 design system themes, Sanzo Wada palettes, SVG identity, and 45 editorial diagram types."
     canonical_path: CAPABILITIES/curated/design-systems
     sources_count: 4
-    status: candidate
+    status: active
   - id: frontend-engineering
     name: "frontend-engineering"
     type: curated-pack
@@ -61,7 +61,7 @@ capabilities:
     description: "Build and maintain production-grade web applications. Covers React/Next.js component architecture, state management, render performance optimization, Three.js WebGL rendering, and Playwright UI browser verification."
     canonical_path: CAPABILITIES/curated/frontend-engineering
     sources_count: 3
-    status: candidate
+    status: active
   - id: interface-design
     name: "interface-design"
     type: curated-pack
@@ -70,7 +70,7 @@ capabilities:
     description: "Design and critique production user interfaces across web, mobile, and desktop. Combines UI/UX guidelines across 22 frameworks, Apple Human Interface Guidelines (HIG), 9-pass anti-slop redline craft, Swiss typography, and motion calibration."
     canonical_path: CAPABILITIES/curated/interface-design
     sources_count: 5
-    status: candidate
+    status: active
   - id: quality-engineering
     name: "quality-engineering"
     type: curated-pack
@@ -79,7 +79,7 @@ capabilities:
     description: "Empirical quality assurance, automated testing, and verification discipline for AI coding agents. Enforces TDD (80%+ coverage), Playwright E2E automation, eval harnesses, pre-completion gates, gate integrity checks (RH-1..RH-4), and commit-bound PR verification receipts."
     canonical_path: CAPABILITIES/curated/quality-engineering
     sources_count: 7
-    status: candidate
+    status: active
   - id: security-audit
     name: "security-audit"
     type: curated-pack
@@ -88,7 +88,7 @@ capabilities:
     description: "Perform comprehensive security reviews and vulnerability assessments across codebases, APIs, and microservices. Covers OWASP Top 10 detection, input sanitization, authentication/authorization validation, credential leakage prevention, and secure code-authoring workflows."
     canonical_path: CAPABILITIES/curated/security-audit
     sources_count: 2
-    status: candidate
+    status: active
   - id: technical-documentation
     name: "technical-documentation"
     type: curated-pack
@@ -97,7 +97,7 @@ capabilities:
     description: "Author and maintain professional technical documentation, repository READMEs, Architectural Decision Records (ADRs), codebase onboarding guides, and Git collaboration workflows. Enforces README-driven development (50-point scorecard) and humanized anti-AI prose polishing."
     canonical_path: CAPABILITIES/curated/technical-documentation
     sources_count: 6
-    status: candidate
+    status: active
   - id: agentshield
     name: "agentshield"
     type: retained-specialist
@@ -106,7 +106,7 @@ capabilities:
     description: "Security auditor for AI agent configurations. Scans Claude Code, OpenCode, Codex, and Antigravity setups for hardcoded secrets, overly permissive allow rules (Bash(*)), hook injection, MCP server vulnerabilities, and prompt injection vectors."
     canonical_path: CAPABILITIES/retained-specialists/agentshield
     sources_count: 1
-    status: candidate
+    status: active
   - id: last30days
     name: "last30days"
     type: retained-specialist
@@ -115,7 +115,7 @@ capabilities:
     description: "Research what people actually say about any topic in the last 30 days. Pulls posts and engagement from Reddit, X, YouTube, TikTok, Hacker News, Polymarket, GitHub, and the web. Includes a doctor health check to diagnose broken or missing sources."
     canonical_path: CAPABILITIES/retained-specialists/last30days
     sources_count: 1
-    status: candidate
+    status: active
   - id: rev-engineer
     name: "rev-engineer"
     type: retained-specialist
@@ -124,7 +124,7 @@ capabilities:
     description: "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide reconstruction."
     canonical_path: CAPABILITIES/retained-specialists/rev-engineer
     sources_count: 1
-    status: candidate
+    status: active
   - id: scrapling
     name: "scrapling"
     type: retained-specialist
@@ -133,7 +133,7 @@ capabilities:
     description: "High-performance web scraping and stealth crawling framework with HTTP/3, TLS fingerprint impersonation, Cloudflare Turnstile bypass, concurrent spiders, adaptive element parsing, and clean RAG markdown conversion."
     canonical_path: CAPABILITIES/retained-specialists/scrapling
     sources_count: 1
-    status: candidate
+    status: active
   - id: skillforge
     name: "skillforge"
     type: retained-specialist
@@ -142,7 +142,7 @@ capabilities:
     description: "Create, improve, find, validate, test, evaluate, package, or health-check agent skills, including duplicate detection, stale skill detection, and trigger collision analysis."
     canonical_path: CAPABILITIES/retained-specialists/skillforge
     sources_count: 1
-    status: candidate
+    status: active
   - id: motionsites-web-builder
     name: "motionsites-web-builder"
     type: retained-specialist
@@ -151,7 +151,7 @@ capabilities:
     description: "Build award-level, cinematic websites, landing pages and hero sections, or detailed prompts for Lovable, Bolt and v0, using top MotionSites designs, real media and a screenshot-and-fix loop."
     canonical_path: CAPABILITIES/retained-specialists/motionsites-web-builder
     sources_count: 1
-    status: candidate
+    status: active
   - id: awwwards
     name: "awwwards"
     type: retained-specialist
@@ -160,7 +160,7 @@ capabilities:
     description: "Build award-caliber websites from a one-line prompt. Uses Awwwards Site of the Day bar (concept, art direction, typography, motion choreography, WebGL, page transitions, browser QA)."
     canonical_path: CAPABILITIES/retained-specialists/awwwards
     sources_count: 1
-    status: candidate
+    status: active
   - id: jury
     name: "jury"
     type: retained-specialist
@@ -169,7 +169,7 @@ capabilities:
     description: "Score any website the way an Awwwards jury would, from evidence alone (LCP, CLS, FPS, axe, keyboard focus, hover feedback, SEO audit, blind critic model, ranked fixes)."
     canonical_path: CAPABILITIES/retained-specialists/jury
     sources_count: 1
-    status: candidate
+    status: active
   - id: boardui
     name: "boardui"
     type: retained-specialist
@@ -178,7 +178,7 @@ capabilities:
     description: "React design system for agentic interfaces. Build dashboards and AI products with 69 source components, 400+ semantic tokens, React Aria accessibility, Tailwind CSS v4, RTL/direction support, and agent design rules."
     canonical_path: CAPABILITIES/retained-specialists/boardui
     sources_count: 1
-    status: candidate
+    status: active
   - id: lemo-opuscar
     name: "lemo-opuscar"
     type: retained-specialist
@@ -187,7 +187,7 @@ capabilities:
     description: "Direct and produce short films made entirely in code across 67 styles (Canvas, WebGL, 2D/3D). Features algorithmic frame-by-frame rendering, Kokoro TTS voice, procedural audio, and director guidelines."
     canonical_path: CAPABILITIES/retained-specialists/lemo-opuscar
     sources_count: 1
-    status: candidate
+    status: active
   - id: asd-ste100
     name: "asd-ste100"
     type: retained-specialist
@@ -196,7 +196,7 @@ capabilities:
     description: "Enforces ASD-STE100 (Simplified Technical English, Issue 9) or Andrej Karpathy's 80% Pragmatic Mode: short sentences, active voice, approved vocabulary, max 3-word noun clusters, no progressive/passive forms, and 4 cognitive modalities."
     canonical_path: CAPABILITIES/retained-specialists/asd-ste100
     sources_count: 2
-    status: candidate
+    status: active
   - id: karpathy-guidelines
     name: "karpathy-guidelines"
     type: retained-specialist
@@ -205,7 +205,7 @@ capabilities:
     description: "Behavioral guidelines to reduce common LLM coding mistakes, derived from Andrej Karpathy observations. Enforces Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution."
     canonical_path: CAPABILITIES/retained-specialists/karpathy-guidelines
     sources_count: 1
-    status: candidate
+    status: active
   - id: stageshow
     name: "stageshow"
     type: retained-specialist
@@ -214,7 +214,7 @@ capabilities:
     description: "Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser and app windows, dashboards, phones, notifications, terminals, bento grids and cursor walkthroughs."
     canonical_path: CAPABILITIES/retained-specialists/stageshow
     sources_count: 1
-    status: candidate
+    status: active
   - id: logo-design
     name: "logo-design"
     type: retained-specialist
@@ -223,7 +223,7 @@ capabilities:
     description: "Professional logo and brand-mark design, from brief to production files: geometric SVG construction, 1400+ classified reference library, optical refinement, SVG quality audit, multi-scale concept sheets, and export toolset."
     canonical_path: CAPABILITIES/retained-specialists/logo-design
     sources_count: 1
-    status: candidate
+    status: active
   - id: real-engineering
     name: "real-engineering"
     type: retained-specialist
@@ -232,7 +232,7 @@ capabilities:
     description: "Rigorous software engineering disciplines derived from Matt Pocock (refreshed to 6634aff): design-tree grilling (/grill-me, /grill-with-docs), Ousterhout deep modules, domain modeling (GLOSSARY.md & ADRs), tracer-bullet specs/tickets, wayfinder, perfect-docs, ea, and TDD bug diagnosis."
     canonical_path: CAPABILITIES/retained-specialists/real-engineering
     sources_count: 1
-    status: candidate
+    status: active
   - id: egm
     name: "egm"
     type: retained-specialist
@@ -241,7 +241,7 @@ capabilities:
     description: "Spec-Driven Development (SDD) via Google's Elephant-Goldfish Model (EGM): long-context elephant drafting (/egm-brainstorm, /egm-draft), stateless zero-context goldfish review swarms (/egm-review, /egm-review-loop), architecture bootstrapping, and drift auditing."
     canonical_path: CAPABILITIES/retained-specialists/egm
     sources_count: 1
-    status: candidate
+    status: active
   - id: firecrawl
     name: "firecrawl"
     type: retained-specialist
@@ -250,7 +250,7 @@ capabilities:
     description: "Search, scrape, crawl, and interact with the web via Firecrawl CLI. Fast, clean markdown LLM context, scientific paper research index, coding questions developer index, US legal/gov index, Alexandria workflow tools, and anti-bot bypass."
     canonical_path: CAPABILITIES/retained-specialists/firecrawl
     sources_count: 1
-    status: candidate
+    status: active
   - id: billion-context
     name: "billion-context"
     type: retained-specialist
@@ -259,7 +259,7 @@ capabilities:
     description: "Universal context-compression and memory management proxy (bili). Layered, reversible summaries preserving prefix-cache hit rates (95-97%) across long-lived coding agent sessions."
     canonical_path: CAPABILITIES/retained-specialists/billion-context
     sources_count: 1
-    status: candidate
+    status: active
   - id: agent-desktop
     name: "agent-desktop"
     type: retained-specialist
@@ -268,7 +268,7 @@ capabilities:
     description: "Operate desktop applications across Linux (AT-SPI), macOS (AX API), and Windows (UI Automation) via accessibility trees. Semantic actions without pixel matching, DOM-like ref tracking, stdio MCP server, and C ABI library."
     canonical_path: CAPABILITIES/retained-specialists/agent-desktop
     sources_count: 1
-    status: candidate
+    status: active
   - id: agent-browser
     name: "agent-browser"
     type: retained-specialist
@@ -277,7 +277,7 @@ capabilities:
     description: "Fast native Rust CLI driving Chrome/Chromium via raw CDP daemon. Accessibility-tree snapshots with compact @eN element refs, session isolation, streaming dashboard, and specialized automation for Electron apps, Slack, and WebMCP."
     canonical_path: CAPABILITIES/retained-specialists/agent-browser
     sources_count: 1
-    status: candidate
+    status: active
   - id: playwright-cli
     name: "playwright-cli"
     type: retained-specialist
@@ -286,7 +286,7 @@ capabilities:
     description: "Token-efficient browser automation CLI with direct ref actions, Playwright test suite runner, automated test generator, live interactive screencast dashboard, tracing, network mocking, and state persistence."
     canonical_path: CAPABILITIES/retained-specialists/playwright-cli
     sources_count: 1
-    status: candidate
+    status: active
   - id: engineering-playbooks
     name: "engineering-playbooks"
     type: retained-specialist
@@ -295,7 +295,7 @@ capabilities:
     description: "Synthesized operational playbooks and review lenses from pstack (Cursor), cli-for-agent, continual-learning, gstack, obra/superpowers, and engineering-corpus: hillclimbing, runtime/trace forensics, blast-radius proof, statecharts, subagent execution, git worktrees, review reception, gate integrity, and prior-art citation receipts."
     canonical_path: CAPABILITIES/retained-specialists/engineering-playbooks
     sources_count: 4
-    status: candidate
+    status: active
   - id: runtime-guard
     name: "runtime-guard"
     type: retained-specialist
@@ -304,7 +304,7 @@ capabilities:
     description: "Self-contained POSIX/Bash PreToolUse safety hooks adapted from gstack (careful, freeze, unfreeze, guard). Intercepts destructive shell commands and enforces fail-closed directory-scoped edit boundaries with zero Bun dependency."
     canonical_path: CAPABILITIES/retained-specialists/runtime-guard
     sources_count: 1
-    status: candidate
+    status: active
   - id: karpathy-ml-lab
     name: "karpathy-ml-lab"
     type: retained-specialist
@@ -313,4 +313,4 @@ capabilities:
     description: "Operational guide and stdlib results.tsv ledger CLI for Andrej Karpathy's ML and LLM repositories (autoresearch, nanochat, nanoGPT, llm.c, micrograd, llm-council, rendergit). Enforces fixed-budget experiments, immutable eval boundaries, simplicity criterion, and parity checks."
     canonical_path: CAPABILITIES/retained-specialists/karpathy-ml-lab
     sources_count: 7
-    status: candidate
+    status: active

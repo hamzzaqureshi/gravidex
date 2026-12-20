@@ -12,8 +12,8 @@ These rules are automatically loaded into every conversation turn. They eliminat
 ---
 
 ## 2. Empirical Verification Gate (Rigor Engine)
-- **Zero Hallucinated Completion**: Never declare a task, bug fix, or refactor complete until you have executed real verification tests on disk.
-- **Check Evidence**: Run `python3 -B test_all.py` or the specific test suite. Inspect exit codes (must be 0) and verify that all test assertions passed.
+- **Zero Hallucinated Completion**: Never declare a task, bug fix, or refactor complete until you run real verification tests on disk.
+- **Check Evidence**: Run `python3 -B test_all.py` or the specific test suite. Inspect exit codes (must be 0) and check that all test assertions pass.
 - **Log Proof**: Report the exact runtime and test count in your final summary.
 
 ---

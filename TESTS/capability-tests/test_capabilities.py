@@ -11,6 +11,7 @@ Verifies:
   7. Markdown reference integrity (zero broken local links).
   8. Zero dangerous shell piping patterns.
   9. Capability registry synchronization (CAPABILITIES/capability-registry.yaml).
+  10. Workspace mirror parity across .agents/skills, .claude/skills, and .opencode/skills.
 """
 
 import os
@@ -191,6 +192,24 @@ class TestGravidexCapabilities(unittest.TestCase):
         self.assertIn("total_capabilities: 32", content)
         for name in EXPECTED_CURATED + EXPECTED_RETAINED:
             self.assertIn(f"id: {name}", content, f"Capability {name} missing from registry")
+
+    def test_workspace_mirrors_match_canonical_capabilities(self):
+        """Assert existing workspace skill mirrors match the 32 canonical capabilities."""
+        expected = sorted(EXPECTED_CURATED + EXPECTED_RETAINED)
+        mirrors = [
+            REPO_ROOT / ".agents" / "skills",
+            REPO_ROOT / ".claude" / "skills",
+            REPO_ROOT / ".opencode" / "skills",
+        ]
+        for mirror in mirrors:
+            if not mirror.is_dir():
+                continue
+            found = sorted(d.name for d in mirror.iterdir() if d.is_dir())
+            self.assertEqual(
+                found,
+                expected,
+                f"Workspace mirror {mirror.relative_to(REPO_ROOT)} drifted from canonical 32 capabilities",
+            )
 
 
 if __name__ == "__main__":
