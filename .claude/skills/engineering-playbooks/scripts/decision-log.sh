@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Append a well-formed row to a show-me-your-work decision log (TSV).
+# Adapted from cursor/plugins@6e5454d (pstack/skills/show-me-your-work/scripts/log.sh, MIT).
+# Usage: decision-log.sh <logfile> <phase> <decision> <why> <evidence> <result>
+set -euo pipefail
+
+if [ "$#" -ne 6 ]; then
+    printf 'usage: decision-log.sh <logfile> <phase> <decision> <why> <evidence> <result>\n' >&2
+    exit 1
+fi
+
+logfile="$1"
+shift
+
+logdir="$(dirname "$logfile")"
+if [ -n "$logdir" ] && [ "$logdir" != "." ] && [ ! -d "$logdir" ]; then
+    mkdir -p "$logdir"
+fi
+
+# Append with >> (never >) so an existing log cannot be truncated.
+if [ ! -s "$logfile" ]; then
+    printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' >> "$logfile"
+fi
+
+ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+# Keep every cell single-line and neutralize leading spreadsheet formula chars (=, +, -, @).
+clean() {
+    local v
+    v=$(printf '%s' "$1" | tr '\t\n\r' '   ')
+    case "$v" in
+        =*|+*|-*|@*) printf "'%s" "$v" ;;
+        *) printf '%s' "$v" ;;
+    esac
+}
+
+printf '%s\t%s\t%s\t%s\t%s\t%s\n' \
+    "$ts" "$(clean "$1")" "$(clean "$2")" "$(clean "$3")" "$(clean "$4")" "$(clean "$5")" \
+    >> "$logfile"

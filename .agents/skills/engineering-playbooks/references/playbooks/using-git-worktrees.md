@@ -176,6 +176,16 @@ Ready to implement <feature-name>
 | No package.json/Cargo.toml | Skip dependency install |
 | Plan touches multiple repos | Create a matching worktree in each repo, same branch name |
 
+## Auditing Existing Worktrees
+
+Before cleaning up linked worktrees, run [worktree-audit.sh](../../scripts/worktree-audit.sh) (read-only) to inspect size, age, merge ancestry, tracked WIP vs untracked scratch, and open PR state:
+
+```bash
+bash scripts/worktree-audit.sh
+```
+
+Never remove a worktree classified as `hold-wip` or `hold-open-pr` without explicit user approval.
+
 ## Common Rationalizations
 
 | Excuse | Reality |

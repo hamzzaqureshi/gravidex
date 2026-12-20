@@ -41,6 +41,7 @@ Duplicate disciplines already covered by GraviDex (`tdd`, `arena`, `architect`, 
 | Resume or take over prior agent work | [session-pickup.md](references/playbooks/session-pickup.md) | Verified state snapshot before continuing |
 | Suspend in-flight work cleanly | [pause-safely.md](references/playbooks/pause-safely.md) | Clean handoff notes and untouched worktree |
 | Open a review-ready PR from ordered commits | [opening-a-pr.md](references/playbooks/opening-a-pr.md) | Conventional title, briefing body, check evidence |
+| Large migration or multi-part work with no matching playbook | [figure-it-out.md](references/playbooks/figure-it-out.md) | Designed phase list, hypothesis loop, decision trail |
 | Execute plan tasks with isolated fresh subagents | [subagent-driven-development.md](references/playbooks/subagent-driven-development.md) | Per-task spec/quality review + ruling ledger |
 | Create or detect an isolated git worktree | [using-git-worktrees.md](references/playbooks/using-git-worktrees.md) | Native-first isolation check + worktree fallback |
 | Integrate and finish a completed branch safely | [finishing-a-development-branch.md](references/playbooks/finishing-a-development-branch.md) | Verified tests, option prompt, zero accidental deletes |
@@ -56,6 +57,11 @@ Duplicate disciplines already covered by GraviDex (`tdd`, `arena`, `architect`, 
 | CLI for Agents | [cli-for-agent.md](references/techniques/cli-for-agent.md) | Designing CLIs that coding agents invoke reliably |
 | Continual Learning | [continual-learning.md](references/techniques/continual-learning.md) | Distilling recurring corrections into concise `AGENTS.md` rules |
 | Prior-Art Receipts | [prior-art-receipts.md](references/techniques/prior-art-receipts.md) | Commit-pinned citations and license-class receipts for external repos |
+| Benchmark Checklist | [benchmark-checklist.md](references/techniques/benchmark-checklist.md) | Vetting any performance number before reporting it |
+| Show Me Your Work | [show-me-your-work.md](references/techniques/show-me-your-work.md) | Append-only decision trail for long or unattended runs |
+| Why and How | [why-and-how.md](references/techniques/why-and-how.md) | Runtime mental model (how) and cited design intent (why) |
+| Reflect | [reflect.md](references/techniques/reflect.md) | Turning session lessons into approved skill edits |
+| Reframe | [reframe.md](references/techniques/reframe.md) | Learning expert vocabulary for what you are building |
 
 ### Review & Gate Integrity (`references/review/`)
 
@@ -65,6 +71,13 @@ Duplicate disciplines already covered by GraviDex (`tdd`, `arena`, `architect`, 
 | Gate Integrity Catalog | [gate-integrity.md](references/review/gate-integrity.md) | Auditing test/CI/config hunks for reward hacking (RH-1..RH-N) |
 | Specialist Review Lenses | [specialist-lenses.md](references/review/specialist-lenses.md) | Targeted checks: API contract, migration, reliability, state machines, security, perf |
 | Receiving Code Review | [receiving-code-review.md](references/review/receiving-code-review.md) | Verify reviewer claims against code before editing; push back on errors |
+
+### Scripts (`scripts/`)
+
+| Script | Usage | Purpose |
+|---|---|---|
+| [decision-log.sh](scripts/decision-log.sh) | `decision-log.sh <logfile> <phase> <decision> <why> <evidence> <result>` | Append a sanitized TSV decision row |
+| [worktree-audit.sh](scripts/worktree-audit.sh) | `worktree-audit.sh [-b <base-ref>] [repo-path]` | Read-only audit of linked worktrees before cleanup |
 
 ## Companion GraviDex Capabilities
 

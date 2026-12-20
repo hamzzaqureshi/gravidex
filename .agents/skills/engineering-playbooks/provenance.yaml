@@ -1,8 +1,8 @@
 capability:
   id: engineering-playbooks
   name: engineering-playbooks
-  version: 1.1.0
-  status: candidate
+  version: 1.2.0
+  status: active
   type: retained-specialist
 sources:
   - source_id: cursor/plugins
@@ -14,6 +14,16 @@ sources:
       - pstack techniques (blast-radius, interrogate, statechart, verification-skill authoring)
       - cli-for-agent patterns for agent-friendly CLIs
       - continual-learning high-signal AGENTS.md updates
+      - benchmark-checklist, show-me-your-work (plus decision-log.sh), how/why, reflect, reframe, figure-it-out
+      - worktree-audit.sh adapted as a zero-dependency POSIX audit
+    integration_type: synthesized
+  - source_id: PickleBoxer/pstack
+    repository: https://github.com/PickleBoxer/pstack.git
+    upstream_commit: 01a302959b3b1645687ed8692d24945daf7b031a
+    license: MIT
+    contribution:
+      - Five-tier epistemics and code archaeology reference framework
+      - Three-lens reflect reviewer decomposition
     integration_type: synthesized
   - source_id: garrytan/gstack
     repository: https://github.com/garrytan/gstack.git

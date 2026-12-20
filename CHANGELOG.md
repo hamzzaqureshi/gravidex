@@ -5,6 +5,19 @@ The format follows Keep a Changelog.
 
 ---
 
+## [3.0.1] - 2026-12-21
+
+### Added
+- **Six `engineering-playbooks` modules:** `benchmark-checklist`, `show-me-your-work`, `why-and-how`, `reflect`, `reframe`, and `figure-it-out`. Sources are `cursor/plugins@6e5454d` and `PickleBoxer/pstack@01a3029`.
+- **Two POSIX scripts:** `scripts/decision-log.sh` appends sanitized TSV decision rows. `scripts/worktree-audit.sh` audits linked worktrees without changing them.
+- **Four new unit tests:** They cover provenance, both scripts, and dangling references.
+
+### Changed
+- Made `interrogate`, `hillclimb`, `blast-radius`, `perf-issue`, `bug-fix`, `babysit`, `session-pickup`, `pause-safely`, `trace-forensics`, and `runtime-forensics` self-contained. Removed Cursor-only model IDs, paths, and links to skills that GraviDex does not ship.
+- Set `engineering-playbooks` provenance to version `1.2.0` with status `active`.
+
+---
+
 ## [3.0.0] - 2026-12-20
 
 ### Added
