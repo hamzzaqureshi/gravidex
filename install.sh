@@ -27,7 +27,7 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# All 32 Capabilities in Suite
+# All 33 Capabilities in Suite
 ALL_SKILLS=(
   "autonomous-agent-engineering"
   "backend-engineering"
@@ -61,6 +61,7 @@ ALL_SKILLS=(
   "scrapling"
   "skillforge"
   "stageshow"
+  "steal"
 )
 
 # Tier Bundles
@@ -100,6 +101,7 @@ BUNDLE_SPECIALISTS=(
   "scrapling"
   "skillforge"
   "stageshow"
+  "steal"
 )
 
 # 7 Standardized Domain Bundles
@@ -150,6 +152,7 @@ BUNDLE_DESIGN=(
   "logo-design"
   "motionsites-web-builder"
   "stageshow"
+  "steal"
 )
 
 BUNDLE_DOCS_META=(
@@ -201,8 +204,8 @@ ${BOLD}DESTINATION OPTIONS:${RESET}
     --custom DIR              Install into custom target directory
 
 ${BOLD}SKILL SELECTION OPTIONS:${RESET}
-    -a, --all                 Install all 32 capabilities without prompting
-    -b, --bundle NAME         Install bundle: 'curated' (8), 'specialists' (24), 'engineering' (8), 'safety-qa' (5), 'ml-research' (3), 'automation' (3), 'web-research' (3), 'design' (9), 'docs-meta' (3)
+    -a, --all                 Install all 33 capabilities without prompting
+    -b, --bundle NAME         Install bundle: 'curated' (8), 'specialists' (25), 'engineering' (8), 'safety-qa' (5), 'ml-research' (3), 'automation' (3), 'web-research' (3), 'design' (10), 'docs-meta' (3)
     -s, --skills LIST         Comma-separated list of skills to install
     -l, --list                List available capabilities and bundles
     -t, --test                Run test suite after installation
@@ -210,7 +213,7 @@ ${BOLD}SKILL SELECTION OPTIONS:${RESET}
     -h, --help                Show this help message
 
 ${BOLD}EXAMPLES:${RESET}
-    ./install.sh --all --global          # Install all 32 capabilities globally
+    ./install.sh --all --global          # Install all 33 capabilities globally
     ./install.sh --bundle curated -g     # Install 8 curated capability packs globally
     ./install.sh --bundle design -p      # Install design bundle into local project workspace
     ./install.sh                         # Launch guided interactive installer

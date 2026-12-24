@@ -2,7 +2,7 @@
 """Unified Test Suite for GraviDex Capabilities and Preserved Skills.
 
 Executes all unit, smoke, and validator tests across:
-  - GraviDex Layer B Capabilities (8 Curated Packs + 24 Retained Specialists = 32 Active Capabilities)
+  - GraviDex Layer B Capabilities (8 Curated Packs + 25 Retained Specialists = 33 Active Capabilities)
   - GraviDex Governance, Identity & Supply-Chain Rules
   - Preserved Upstream Source Verification
 """
@@ -213,6 +213,12 @@ SUITES = [
         "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
         "cwd": _resolve_suite_cwd("karpathy-guidelines"),
         "description": "Karpathy Behavioral Guidelines & Pitfall Prevention Engine"
+    },
+    {
+        "name": "steal",
+        "cmd": [PY_BIN, "-B", "-m", "unittest", "discover", "-s", "tests"],
+        "cwd": _resolve_suite_cwd("steal"),
+        "description": "Steal Like an Artist Creative Method & CLI"
     },
     {
         "name": "stageshow",

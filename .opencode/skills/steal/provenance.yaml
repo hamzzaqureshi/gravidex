@@ -1,0 +1,13 @@
+capability:
+  id: steal
+  name: steal
+  version: 2.0.0
+  status: candidate
+  type: retained-specialist
+sources:
+  - source_id: hamzzaqureshi/gravidex
+    repository: https://github.com/hamzzaqureshi/gravidex.git
+    upstream_commit: 5fdd27721657c8b18ae237e2595d610498415c3e
+    contribution: [Restored steal skill with its CLI, templates, schema and references]
+    integration_type: retained
+    license: MIT

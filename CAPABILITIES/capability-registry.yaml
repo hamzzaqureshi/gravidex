@@ -1,8 +1,8 @@
 version: "3.0.0"
-last_updated: "2026-12-20T00:00:00Z"
-total_capabilities: 32
+last_updated: "2026-12-24T00:00:00Z"
+total_capabilities: 33
 curated_packs_count: 8
-retained_specialists_count: 24
+retained_specialists_count: 25
 domains:
   - id: engineering
     name: "Core Engineering & Architecture"
@@ -204,6 +204,15 @@ capabilities:
     category: "Behavioral Engineering Discipline"
     description: "Behavioral guidelines to reduce common LLM coding mistakes, derived from Andrej Karpathy observations. Enforces Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution."
     canonical_path: CAPABILITIES/retained-specialists/karpathy-guidelines
+    sources_count: 1
+    status: active
+  - id: steal
+    name: "steal"
+    type: retained-specialist
+    domain: design
+    category: "Ideation & Creative Method"
+    description: "Creative method adapted from Austin Kleon's Steal Like an Artist: swipe file, influence family tree, multi-source remix, credit and subtraction."
+    canonical_path: CAPABILITIES/retained-specialists/steal
     sources_count: 1
     status: active
   - id: stageshow

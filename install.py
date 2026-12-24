@@ -19,7 +19,7 @@ import shutil
 import subprocess
 import sys
 
-# Active GraviDex Capabilities (8 Curated Packs + 24 Retained Specialists = 32 Total)
+# Active GraviDex Capabilities (8 Curated Packs + 25 Retained Specialists = 33 Total)
 SKILLS = [
     ("autonomous-agent-engineering", "Core agent engineering: Ponytail minimal diffs, Socratic gates, Court & Arena deliberation, Model Router"),
     ("backend-engineering", "Production REST APIs, Express/Next.js routes, cross-language typed error boundaries, and MCP servers"),
@@ -52,6 +52,7 @@ SKILLS = [
     ("runtime-guard", "Self-contained PreToolUse hooks for destructive command warnings and fail-closed directory edit locks"),
     ("scrapling", "Adaptive web scraping, stealth browsing, Cloudflare Turnstile bypass, and concurrent spiders"),
     ("skillforge", "Autonomous agent skill lifecycle management, specification generation, regression testing, and doctor"),
+    ("steal", "Creative method adapted from Austin Kleon's Steal Like an Artist: swipe file, influence family tree, multi-source remix, credit and subtraction."),
     ("stageshow", "Faux product UI, hero interaction loops, cursor arcs, device geometry, and contact-sheet verification"),
 ]
 
@@ -91,6 +92,7 @@ BUNDLES = {
         "scrapling",
         "skillforge",
         "stageshow",
+        "steal",
     ],
     "engineering": [
         "autonomous-agent-engineering",
@@ -134,6 +136,7 @@ BUNDLES = {
         "logo-design",
         "motionsites-web-builder",
         "stageshow",
+        "steal",
     ],
     "docs-meta": [
         "technical-documentation",
@@ -341,7 +344,7 @@ def main():
 
     parser.add_argument(
         "-a", "--all", action="store_true",
-        help="Install all 32 capabilities without prompting"
+        help="Install all 33 capabilities without prompting"
     )
     parser.add_argument(
         "-b", "--bundle",

@@ -5,6 +5,12 @@ The format follows Keep a Changelog.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- `steal`: restored the Steal Like an Artist capability (removed in the v3.0.0 cleanup). Shorter `SKILL.md`, a new principles reference from public summaries, and the original CLI and tests.
+
 ## [3.0.1] - 2026-12-21
 
 ### Added

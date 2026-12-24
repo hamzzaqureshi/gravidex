@@ -2,7 +2,7 @@
 """Distribution Packager for GraviDex Capabilities Suite.
 
 Builds clean, self-contained, ready-to-share release archives and plugin bundles:
-  - dist/gravidex.zip (Universal ZIP archive containing all 32 capabilities + installer)
+  - dist/gravidex.zip (Universal ZIP archive containing all 33 capabilities + installer)
   - dist/gravidex.tar.gz (Gzip tarball)
   - dist/gravidex-pack/ (Direct Antigravity Plugin structure)
   - dist/checksums.sha256 (Verification checksums)
@@ -67,7 +67,7 @@ SKILLS = [
     "quality-engineering",
     "security-audit",
     "technical-documentation",
-    # 24 Retained Independent Specialists
+    # 25 Retained Independent Specialists
     "agent-browser",
     "agent-desktop",
     "agentshield",
@@ -92,6 +92,7 @@ SKILLS = [
     "scrapling",
     "skillforge",
     "stageshow",
+    "steal",
 ]
 
 CORE_FILES = [
@@ -214,7 +215,7 @@ def make_plugin_bundle(plugin_dir: Path):
     # Manifest for Antigravity Plugin
     manifest = {
         "name": "gravidex-pack",
-        "description": "Curated suite of GraviDex modular AI coding capabilities (32 skills)",
+        "description": "Curated suite of GraviDex modular AI coding capabilities (33 skills)",
         "version": "3.0.0",
         "author": "GraviDex Project",
         "skills": SKILLS

@@ -1,8 +1,8 @@
 # GraviDex
 
 [![Release](https://img.shields.io/badge/release-v3.0.0-blue.svg)](./CHANGELOG.md)
-[![Capabilities](https://img.shields.io/badge/capabilities-32%20active-success.svg)](./CAPABILITIES/capability-registry.yaml)
-[![Tests](https://img.shields.io/badge/tests-41%2F41%20passed%20(100%25)-brightgreen.svg)](./test_all.py)
+[![Capabilities](https://img.shields.io/badge/capabilities-33%20active-success.svg)](./CAPABILITIES/capability-registry.yaml)
+[![Tests](https://img.shields.io/badge/tests-42%2F42%20passed%20(100%25)-brightgreen.svg)](./test_all.py)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib)-success.svg)](#system-requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20OpenCode%20%7C%20Claude%20Code-purple.svg)](#quickstart-and-usage)
@@ -17,7 +17,7 @@
 
 - [Overview](#overview)
 - [Architecture](#architecture)
-- [Capabilities (32 Active, 7 Domains)](#capabilities-32-active-7-domains)
+- [Capabilities (33 Active, 7 Domains)](#capabilities-33-active-7-domains)
 - [System Requirements](#system-requirements)
 - [Quickstart and Usage](#quickstart-and-usage)
 - [Packaging and Sharing](#packaging-and-sharing)
@@ -31,7 +31,7 @@
 
 AI coding agents fail in four common ways. They report done before they run tests. They fill context windows with duplicate skills. They ignore repository conventions. They run destructive shell commands or delete failing tests.
 
-GraviDex helps developers, engineering teams, and AI agent operators solve these failures. It provides **32 modular capabilities** across **7 domains**. The library contains 8 curated domain packs and 24 focused specialist tools.
+GraviDex helps developers, engineering teams, and AI agent operators solve these failures. It provides **33 modular capabilities** across **7 domains**. The library contains 8 curated domain packs and 25 focused specialist tools.
 
 Each capability uses progressive disclosure. The agent reads a short `SKILL.md` file first. It loads reference guides and scripts only when the task needs them.
 
@@ -51,14 +51,14 @@ Key upstream sources synthesized into GraviDex:
 ```mermaid
 flowchart TD
     A["User Prompt"] --> B["Agent Harness (Antigravity / Claude / OpenCode)"]
-    B --> C["CAPABILITIES/capability-registry.yaml (32 Active)"]
+    B --> C["CAPABILITIES/capability-registry.yaml (33 Active)"]
     C --> D["Curated Packs (8)"]
-    C --> E["Retained Specialists (24)"]
+    C --> E["Retained Specialists (25)"]
     D --> F["Compact SKILL.md Entrypoint"]
     E --> F
     F --> G["references/ (Load on Demand)"]
     F --> H["scripts/ (Zero-Dep Stdlib / POSIX)"]
-    H --> I["test_all.py (41 Parallel Suites)"]
+    H --> I["test_all.py (42 Parallel Suites)"]
 ```
 
 ### Directory Structure
@@ -66,7 +66,7 @@ flowchart TD
 ```text
 gravidex/
 ├── CAPABILITIES/
-│   ├── capability-registry.yaml              # Central registry (32 capabilities, 7 domains)
+│   ├── capability-registry.yaml              # Central registry (33 capabilities, 7 domains)
 │   ├── curated/                              # 8 consolidated domain packs
 │   │   ├── autonomous-agent-engineering/
 │   │   ├── backend-engineering/
@@ -76,7 +76,7 @@ gravidex/
 │   │   ├── quality-engineering/
 │   │   ├── security-audit/
 │   │   └── technical-documentation/
-│   └── retained-specialists/                 # 24 focused specialist tools
+│   └── retained-specialists/                 # 25 focused specialist tools
 │       ├── agent-browser/
 │       ├── agent-desktop/
 │       ├── agentshield/
@@ -89,6 +89,7 @@ gravidex/
 │       ├── firecrawl/
 │       ├── jury/
 │       ├── karpathy-guidelines/
+│       ├── steal/
 │       ├── karpathy-ml-lab/
 │       ├── last30days/
 │       ├── lemo-opuscar/
@@ -107,12 +108,12 @@ gravidex/
 ├── install.sh                                # POSIX shell installer (9 bundles)
 ├── install.py                                # Python stdlib installer (9 bundles)
 ├── package.py                                # Release archive builder
-└── test_all.py                               # 41-suite parallel test runner
+└── test_all.py                               # 42-suite parallel test runner
 ```
 
 ---
 
-## Capabilities (32 Active, 7 Domains)
+## Capabilities (33 Active, 7 Domains)
 
 ### 1. Core Engineering and Architecture (`--bundle engineering`)
 
@@ -124,6 +125,7 @@ gravidex/
 | **`billion-context`** | Specialist | Context compression proxy (`bili`). Builds reversible summaries and keeps 95-97% prefix-cache hit rates. |
 | **`egm`** | Specialist | Google Elephant-Goldfish Model. Separates long-context drafting from stateless zero-context review swarms. |
 | **`engineering-playbooks`** | Specialist | Operational playbooks and review lenses from `pstack`, `gstack`, `obra/superpowers`, and `engineering-corpus`. Covers hillclimb, forensics, blast-radius proof, statecharts, subagent runs, git worktrees, review reception, gate integrity, and prior-art receipts. |
+| **`steal`** | Specialist | Steal Like an Artist method: swipe file, influence family tree, remix with credit, and subtraction. |
 | **`karpathy-guidelines`** | Specialist | Four LLM coding rules: Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution. |
 | **`real-engineering`** | Specialist | Matt Pocock's 39 skills (`6634aff`): `grill-me`, `grill-with-docs`, deep modules, `GLOSSARY.md` and ADRs, tracer-bullet tickets, `wayfinder`, `perfect-docs`, `ea`, and TDD bug diagnosis. |
 
@@ -233,9 +235,9 @@ Choose only the domain bundle your project needs:
 ./install.sh --bundle docs-meta --global
 ```
 
-Use `--bundle curated` for the 8 domain packs or `--bundle specialists` for the 24 specialist tools. Run `--list` to view all 32 names.
+Use `--bundle curated` for the 8 domain packs or `--bundle specialists` for the 25 specialist tools. Run `--list` to view all 33 names.
 
-### Install All 32 Capabilities by Harness
+### Install All 33 Capabilities by Harness
 
 ```bash
 # Antigravity IDE (global or project)
@@ -263,7 +265,7 @@ python3 -B package.py
 
 The command creates four outputs:
 
-- `dist/gravidex.zip`: Universal ZIP archive of all 32 capabilities and installers.
+- `dist/gravidex.zip`: Universal ZIP archive of all 33 capabilities and installers.
 - `dist/gravidex.tar.gz`: Standard gzip tarball.
 - `dist/gravidex-pack/`: Antigravity plugin folder for `~/.gemini/config/plugins/`.
 - `dist/checksums.sha256`: SHA-256 verification hashes.
@@ -274,7 +276,7 @@ Read [SHARING.md](./SHARING.md) for distribution options.
 
 ## Verification Harness
 
-Run all 41 parallel unittest and validation suites across isolated sandboxes:
+Run all 42 parallel unittest and validation suites across isolated sandboxes:
 
 ```bash
 python3 -B test_all.py
@@ -286,7 +288,7 @@ Set `TMPDIR=/home/hamza/.tmp` if host `/tmp` is full. On CI runners without opti
 ========================================================================
           GRAVIDEX CAPABILITY & SKILLS SUITE - TEST RUNNER
 ========================================================================
-Mode: High-Performance Parallel (41 suites across isolated sandboxes)
+Mode: High-Performance Parallel (42 suites across isolated sandboxes)
 
   [gravidex-capabilities   ] PASS (Layer B Curated & Retained Capability Verification (10 tests))
   [gravidex-governance     ] PASS (Governance, Identity & Zero-Emoji Verification (8 tests))

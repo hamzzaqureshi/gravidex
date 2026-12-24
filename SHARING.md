@@ -40,7 +40,7 @@ cd gravidex
 ./install.sh
 ```
 
-Install one domain bundle instead of all 32 capabilities:
+Install one domain bundle instead of all 33 capabilities:
 
 ```bash
 ./install.sh --bundle engineering --global
@@ -84,4 +84,4 @@ Copy `dist/gravidex-pack/` to one of these directories:
 - **Global:** `~/.gemini/config/plugins/gravidex-pack/`
 - **Project:** `<project-root>/.agents/plugins/gravidex-pack/`
 
-Restart Antigravity IDE to load all 32 capabilities.
+Restart Antigravity IDE to load all 33 capabilities.
